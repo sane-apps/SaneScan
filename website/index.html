@@ -66,6 +66,34 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why not use the scanner built into Apple Notes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SaneScan is built for one job: turning paper and old photos into clean, searchable PDFs. It cleans up every page automatically, reads the text on your device, and exports a PDF with that text added as pages you can search and copy. It also imports old photos from your library in batches." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SaneScan still maintained?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. SaneScan reached the App Store in June 2026, and I released its code under the MIT license in August 2026. The code is public on GitHub, where every change shows its date. Email me at hi@saneapps.com." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SaneScan free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to download, and the App Store version includes 10 free scans a month. An optional Pro upgrade in the app removes the limit." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SaneScan upload my documents?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Scanning, cleanup, text recognition and PDF creation run on your iPhone or iPad, and SaneScan never sends your scans to SaneApps servers. There is no account, and a PDF leaves your device only when you share it. The privacy policy has the full details." }
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -487,6 +515,59 @@
       line-height: 1.45;
     }
 
+    .section-cta {
+      margin: 28px 0 0;
+      font-size: 16px;
+    }
+
+    .section-cta a {
+      color: var(--cyan);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .section-cta a:hover { text-decoration: underline; }
+
+    .faq {
+      margin-top: 32px;
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    .faq details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .faq summary {
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.35;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--cyan); font-size: 22px; line-height: 1; }
+    .faq details[open] summary::after { content: "\2212"; }
+
+    .faq details p {
+      margin: 0;
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .faq details a { color: var(--cyan); }
+
     .guide-grid,
     .apps-grid {
       display: grid;
@@ -669,6 +750,7 @@
             <li><span class="check">✓</span><span>Bring in old photos from your Photos library, in batches.</span></li>
             <li><span class="check">✓</span><span>Get the text from every page, then send a searchable PDF anywhere with the share sheet.</span></li>
           </ul>
+          <p class="section-cta"><a href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="showcase">
           <picture><source srcset="/assets/iphone-detail.webp?v=20261128-opt" type="image/webp"><img src="/assets/iphone-detail.png?v=20261128-opt" alt="SaneScan document detail showing recognized text and PDF export" width="1242" height="2688" loading="lazy" decoding="async"></picture>
@@ -693,12 +775,35 @@
           <p>PDF exports use the iOS share sheet, so you choose the destination instead of sending documents through a SaneApps account.</p>
         </article>
       </div>
+      <p class="section-cta"><a href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why not use the scanner built into Apple Notes?</summary>
+          <p>SaneScan is built for one job: turning paper and old photos into clean, searchable PDFs. It cleans up every page automatically, reads the text on your device, and exports a PDF with that text added as pages you can search and copy. It also imports old photos from your library in batches.</p>
+        </details>
+        <details>
+          <summary>Is SaneScan still maintained?</summary>
+          <p>Yes. SaneScan reached the App Store in June 2026, and I released its code under the MIT license in August 2026. The code is public on <a href="https://github.com/sane-apps/SaneScan">GitHub</a>, where every change shows its date. Email me at <a href="mailto:hi@saneapps.com">hi@saneapps.com</a>.</p>
+        </details>
+        <details>
+          <summary>Is SaneScan free?</summary>
+          <p>Yes. It is free to download, and the App Store version includes 10 free scans a month. An optional Pro upgrade in the app removes the limit.</p>
+        </details>
+        <details>
+          <summary>Does SaneScan upload my documents?</summary>
+          <p>No. Scanning, cleanup, text recognition and PDF creation run on your iPhone or iPad, and SaneScan never sends your scans to SaneApps servers. There is no account, and a PDF leaves your device only when you share it. The <a href="/privacy/">privacy policy</a> has the full details.</p>
+        </details>
+      </div>
     </section>
 
     <section class="wrap" id="pro">
       <div class="price-band">
         <div>
-          <h2>Free on the App Store</h2>
+          <h2>Clean, searchable PDFs. Free on the App Store.</h2>
           <p class="section-lead">Install SaneScan free on any iPhone or iPad with iOS 17 or later. You get 10 scans a month free, and an optional Pro upgrade in the app removes the limit.</p>
           <ul class="pro-list">
             <li>✓ Scanning, automatic cleanup, on-device OCR and PDF export</li>
