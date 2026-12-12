@@ -728,6 +728,20 @@
  .film-lead .story-demo{margin-top:6px}
 }
 </style>
+<style id="viewport-adjustments">
+html {scroll-padding-bottom:110px}
+#sane-sticky-cta {bottom:calc(10px + env(safe-area-inset-bottom, 0px));box-sizing:border-box}
+#sane-sticky-cta[aria-hidden="true"] {visibility:hidden;pointer-events:none}
+#sane-sticky-cta a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box}
+#sane-sticky-cta .sane-sticky-cta__btn {background:#1755ae;color:white}
+#sane-sticky-cta .sane-sticky-cta__btn:hover {background:#0e468f}
+@media(max-width:440px){#sane-sticky-cta .sane-sticky-cta__text{display:none}#sane-sticky-cta .sane-sticky-cta__actions{flex:1;justify-content:space-evenly;font-size:14px}}
+@media(max-height:420px){#sane-sticky-cta{display:none}}
+
+.hero.film-lead h1 {font-size:clamp(34px,5.6vw,78px);line-height:1.05;letter-spacing:-.035em}
+@media(max-width:760px){.hero.film-lead h1{font-size:clamp(30px,9vw,38px)}}
+.nav-links a,footer a {display:inline-flex;align-items:center;min-height:32px}
+</style>
 </head>
 <body>
   <header>
@@ -911,7 +925,7 @@
         <a class="guide-card" href="/guides">
           <div>
             <strong>All SaneScan guides</strong>
-            <p>Start here for every SaneScan tutorial and document-scanning walkthrough.</p>
+            <p>Start here for every SaneScan tutorial and document‑scanning walkthrough.</p>
           </div>
           <span>Browse guides -&gt;</span>
         </a>
@@ -1008,7 +1022,21 @@
 </style>
 <script>
 (function(){var b=document.getElementById("sane-sticky-cta");if(!b)return;var f=document.querySelector("footer");
-function u(){var y=window.scrollY||0,h=window.innerHeight;var nearEnd=f&&f.getBoundingClientRect().top<h;var show=y>h*0.9&&!nearEnd;b.classList.toggle("is-visible",show);b.setAttribute("aria-hidden",show?"false":"true");b.querySelectorAll("a").forEach(function(a){a.tabIndex=show?0:-1})}
+var blockers = Array.from(document.querySelectorAll('main video, .dave-film, #feed-film, .demo-link, main button, main summary, main input, main select, main a[href], .brew-install'));
+function u() {
+  var h = window.innerHeight, box = b.getBoundingClientRect();
+  var show = window.scrollY > h * .9 && h > 420 && !(f && f.getBoundingClientRect().top < h);
+  if (show) {
+    var top = h - box.height - (parseFloat(getComputedStyle(b).bottom) || 0);
+    show = !blockers.some(function(el) {
+      var r = el.getBoundingClientRect();
+      return r.width && r.bottom > top - 4 && r.top < h && r.right > box.left && r.left < box.right;
+    });
+  }
+  b.classList.toggle('is-visible', show);
+  b.setAttribute('aria-hidden', String(!show));
+  b.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1});
+}
 window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);u();})();
 </script>
 </body>
