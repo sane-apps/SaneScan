@@ -84,7 +84,7 @@
       {
         "@type": "Question",
         "name": "Is SaneScan free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to download, and the App Store version includes 10 free scans a month. An optional Pro upgrade in the app removes the limit." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to download, and the App Store version includes 10 free scans a month. The optional Pro subscription renews yearly and removes the scan limit." }
       },
       {
         "@type": "Question",
@@ -742,6 +742,9 @@ html {scroll-padding-bottom:110px}
 @media(max-width:760px){.hero.film-lead h1{font-size:clamp(30px,9vw,38px)}}
 .nav-links a,footer a {display:inline-flex;align-items:center;min-height:32px}
 </style>
+<style>
+main section.wrap:not(.hero) { padding-block: 32px; }
+</style>
 </head>
 <body>
   <header>
@@ -764,7 +767,7 @@ html {scroll-padding-bottom:110px}
       <div>
         <p class="hero-kicker">iPhone and iPad</p>
         <h1>Scan paper into <span class="gradient-text">searchable PDFs</span></h1>
-        <p class="lead">Scan receipts and documents on your device. Get 10 free scans each month, with no account or upload.</p>
+        <p class="lead">Scan receipts and documents on your device. Get 10 free scans each month, with no account or upload. Optional Pro renews yearly. See the price in the app.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free</a>
           <a class="button secondary" href="#screens">See a scan</a>
@@ -776,9 +779,9 @@ html {scroll-padding-bottom:110px}
     <source media="(max-width:600px) and (orientation:portrait)" src="/films/a4cdc74d/9x16.mp4" type="video/mp4">
     <source src="/films/a4cdc74d/16x9.mp4" type="video/mp4">
   </video>
-  <button hidden class="film-cover" type="button" aria-label="Play Dave vs. The Shoebox · 44 seconds">
+  <button hidden class="film-cover" type="button" aria-label="Find one receipt in a shoebox">
     <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#071329" fill-opacity=".85" stroke="currentColor" stroke-width="3"/><path fill="currentColor" d="M32 23L59 40L32 57Z"/></svg>
-    <strong>Does this seem familiar?<small>Watch · 44 sec</small></strong>
+    <strong>Find one receipt in a shoebox<small>Watch · 44 sec</small></strong>
   </button>
 </div>
 <script>
@@ -819,20 +822,7 @@ html {scroll-padding-bottom:110px}
 </script>
     </section>
 
-    <div class="wrap"><div class="device-stage" aria-label="SaneScan app screenshots">
-        <div class="phone">
-          <picture><source srcset="/assets/iphone-home.webp?v=20261128-opt" type="image/webp"><img src="/assets/iphone-home.png?v=20261128-opt" alt="SaneScan start screen with scan and import actions" width="1242" height="2688" fetchpriority="high" decoding="async"></picture>
-        </div>
-        <div class="tablet">
-          <picture><source srcset="/assets/ipad-library.webp?v=20261128-opt" type="image/webp"><img src="/assets/ipad-library.png?v=20261128-opt" alt="SaneScan document detail screen with recognized text and PDF export" width="2048" height="2732" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="stage-copy" aria-label="SaneScan workflow">
-          <span>Scan or import</span>
-          <span>On-device OCR</span>
-          <span>PDF export</span>
-        </div>
-      </div></div>
-<section class="wrap" id="screens">
+    <section class="wrap" id="screens">
 
       <div class="split">
         <div>
@@ -852,20 +842,6 @@ html {scroll-padding-bottom:110px}
     <section class="wrap" id="privacy">
       <h2>Private by default.</h2>
       <p class="section-lead">No account and no upload. SaneScan never sends your scans to SaneApps servers, and it asks for the camera or Photos only when you start a scan or import.</p>
-      <div class="grid">
-        <article class="card">
-          <strong>No account wall</strong>
-          <p>Open the app and scan. No login stands between you and your documents.</p>
-        </article>
-        <article class="card">
-          <strong>It all happens on your device</strong>
-          <p>Image cleanup, text recognition and PDF creation run on your iPhone or iPad, with Apple's own VisionKit and Vision tools.</p>
-        </article>
-        <article class="card">
-          <strong>You choose where PDFs go</strong>
-          <p>PDF exports use the iOS share sheet, so you choose the destination instead of sending documents through a SaneApps account.</p>
-        </article>
-      </div>
     </section>
 
     <section class="wrap" id="faq" aria-labelledby="faq-title">
@@ -881,7 +857,7 @@ html {scroll-padding-bottom:110px}
         </details>
         <details>
           <summary>Is SaneScan free?</summary>
-          <p>Yes. It is free to download, and the App Store version includes 10 free scans a month. An optional Pro upgrade in the app removes the limit.</p>
+          <p>Yes. It is free to download, and the App Store version includes 10 free scans a month. The optional Pro subscription renews yearly and removes the scan limit.</p>
         </details>
         <details>
           <summary>Does SaneScan upload my documents?</summary>
@@ -894,7 +870,7 @@ html {scroll-padding-bottom:110px}
       <div class="price-band">
         <div>
           <h2>Need more than 10 scans a month?</h2>
-          <p class="section-lead">Upgrade to Pro in the app for unlimited scans. SaneScan requires iOS or iPadOS 17 or later.</p>
+          <p class="section-lead">Buy Pro in the app for unlimited scans. It renews yearly at the price shown before purchase. SaneScan requires iOS or iPadOS 17 or later.</p>
           <div class="hero-actions">
             <a class="button primary" href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free</a>
           </div>
@@ -903,61 +879,12 @@ html {scroll-padding-bottom:110px}
       </div>
     </section>
 
-    <section class="wrap" id="guides">
-      <h2>Scanning guides</h2>
-      <p class="section-lead">Practical guides for private document scanning, searchable PDFs, receipt cleanup, and photo archive work.</p>
-      <div class="guide-grid">
-        <a class="guide-card" href="/guides">
-          <div>
-            <strong>All SaneScan guides</strong>
-            <p>Start here for every SaneScan tutorial and document‑scanning walkthrough.</p>
-          </div>
-          <span>Browse guides -&gt;</span>
-        </a>
-        <a class="guide-card" href="/how-to-scan-documents-iphone">
-          <div>
-            <strong>Scan documents on iPhone</strong>
-            <p>Turn paper pages into clean private scans without uploading them to a cloud service.</p>
-          </div>
-          <span>Read guide -&gt;</span>
-        </a>
-        <a class="guide-card" href="/how-to-make-searchable-pdf-iphone">
-          <div>
-            <strong>Make searchable PDFs</strong>
-            <p>Use local OCR so documents are easier to find, copy, and archive.</p>
-          </div>
-          <span>Read guide -&gt;</span>
-        </a>
-        <a class="guide-card" href="/how-to-scan-receipts-iphone">
-          <div>
-            <strong>Scan receipts on iPhone</strong>
-            <p>Save expense, warranty, and tax records while keeping cleanup local.</p>
-          </div>
-          <span>Read guide -&gt;</span>
-        </a>
-        <a class="guide-card" href="/how-to-scan-old-photos-iphone">
-          <div>
-            <strong>Scan old photos privately</strong>
-            <p>Digitize family archive images without forcing them into a SaneApps account.</p>
-          </div>
-          <span>Read guide -&gt;</span>
-        </a>
-        <a class="guide-card" href="/best-private-document-scanner-iphone">
-          <div>
-            <strong>Choose a private scanner</strong>
-            <p>Know what to look for: local OCR, PDF export, and clear data handling.</p>
-          </div>
-          <span>Read guide -&gt;</span>
-        </a>
-      </div>
-    </section>
-
   </main>
 
   <footer id="more-apps">
     <div class="wrap">
       <span>© 2026 SaneApps. Built by Mr. Sane.</span>
-      <span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/guides">All Guides</a> · <a href="https://saneapps.com">SaneApps</a> · <a href="mailto:hi@saneapps.com">Contact</a></span>
+      <span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/guides">All Guides</a> · <a href="https://saneapps.com/license-kit/">Sell your own Mac app?</a> · <a href="https://saneapps.com">SaneApps</a> · <a href="mailto:hi@saneapps.com">Contact</a></span>
     </div>
   </footer>
 <!-- conversion pass 12 Dec 2026: sticky call to action (see SaneProcess outputs/conversion-pass-20261212) -->
