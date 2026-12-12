@@ -738,7 +738,7 @@ html {scroll-padding-bottom:110px}
 @media(max-width:440px){#sane-sticky-cta .sane-sticky-cta__text{display:none}#sane-sticky-cta .sane-sticky-cta__actions{flex:1;justify-content:space-evenly;font-size:14px}}
 @media(max-height:420px){#sane-sticky-cta{display:none}}
 
-.hero.film-lead h1 {font-size:clamp(34px,5.6vw,78px);line-height:1.05;letter-spacing:-.035em}
+.hero.film-lead h1 {font-size:clamp(34px,4.4vw,64px);line-height:1.05;letter-spacing:-.035em}
 @media(max-width:760px){.hero.film-lead h1{font-size:clamp(30px,9vw,38px)}}
 .nav-links a,footer a {display:inline-flex;align-items:center;min-height:32px}
 </style>
@@ -762,18 +762,12 @@ html {scroll-padding-bottom:110px}
   <main>
     <section class="hero wrap film-lead" id="dave">
       <div>
-        <p class="hero-kicker">Dave vs. The Shoebox</p>
+        <p class="hero-kicker">iPhone and iPad</p>
         <h1>Scan paper into <span class="gradient-text">searchable PDFs</span></h1>
-        <p class="lead">The receipt is in the shoebox. All the receipts are in the shoebox. Scan it on iPhone or iPad, then search the exported PDF.</p>
+        <p class="lead">Scan receipts and documents on your device. Get 10 free scans each month, with no account or upload.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free</a>
           <a class="button secondary" href="#screens">See a scan</a>
-        </div>
-        <div class="proof-row" aria-label="Product highlights">
-          <span class="proof">10 free scans a month</span>
-          <span class="proof">No account</span>
-          <span class="proof">Automatic cleanup</span>
-          <span class="proof">On-device OCR</span>
         </div>
       </div>
 
@@ -842,14 +836,12 @@ html {scroll-padding-bottom:110px}
 
       <div class="split">
         <div>
-          <h2>Dave vs <span class="gradient-text">the Shoebox</span></h2>
-          <p class="section-lead">Dave needs the receipt for his toaster. The Shoebox offers six years of receipts and one shoelace.</p>
+          <h2>Find a receipt by <span class="gradient-text">searching its text</span></h2>
           <ul class="list">
             <li><span class="check">✓</span><span>Scan the receipt with SaneScan.</span></li>
             <li><span class="check">✓</span><span>Review the text SaneScan reads on your iPhone or iPad.</span></li>
             <li><span class="check">✓</span><span>Export the PDF. Next time, search the PDF for “toaster” to find the receipt.</span></li>
           </ul>
-          <p class="section-cta"><a href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="showcase">
           <picture><source srcset="/assets/iphone-detail.webp?v=20261128-opt" type="image/webp"><img src="/assets/iphone-detail.png?v=20261128-opt" alt="SaneScan showing a scanned contract with payment terms and recognized text below" width="1242" height="2688" loading="lazy" decoding="async"></picture>
@@ -874,7 +866,6 @@ html {scroll-padding-bottom:110px}
           <p>PDF exports use the iOS share sheet, so you choose the destination instead of sending documents through a SaneApps account.</p>
         </article>
       </div>
-      <p class="section-cta"><a href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="wrap" id="faq" aria-labelledby="faq-title">
@@ -902,19 +893,13 @@ html {scroll-padding-bottom:110px}
     <section class="wrap" id="pro">
       <div class="price-band">
         <div>
-          <h2>Clean, searchable PDFs. Free on the App Store.</h2>
-          <p class="section-lead">Install SaneScan free on any iPhone or iPad with iOS 17 or later. You get 10 scans a month free, and an optional Pro upgrade in the app removes the limit.</p>
-          <ul class="pro-list">
-            <li>✓ Scanning, automatic cleanup, on-device OCR and PDF export</li>
-            <li>✓ Batch photo import for family archives</li>
-            <li>✓ No account and no sign-up</li>
-          </ul>
-          <p class="pro-note">I built SaneScan so private papers stay private. It is MIT licensed: <a href="https://github.com/sane-apps/SaneScan">read the code on GitHub</a>, and <a href="https://github.com/sponsors/MrSaneApps">donate</a> if it helps you.</p>
+          <h2>Need more than 10 scans a month?</h2>
+          <p class="section-lead">Upgrade to Pro in the app for unlimited scans. SaneScan requires iOS or iPadOS 17 or later.</p>
           <div class="hero-actions">
             <a class="button primary" href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free</a>
           </div>
         </div>
-        <div class="price">Free</div>
+        <div class="price">10 free scans<br>per month</div>
       </div>
     </section>
 
@@ -967,36 +952,9 @@ html {scroll-padding-bottom:110px}
       </div>
     </section>
 
-    <section class="wrap" id="more-apps">
-      <h2>More SaneApps</h2>
-      <p class="section-lead">More apps from the same developer, built with the same care for your privacy.</p>
-      <div class="apps-grid">
-        <a class="app-card" href="https://saneclip.com">
-          <div>
-            <strong>SaneClip</strong>
-            <p>Clipboard history, snippets, and text tools for Mac and iPhone.</p>
-          </div>
-          <span>Learn more -&gt;</span>
-        </a>
-        <a class="app-card" href="https://sanevideo.com">
-          <div>
-            <strong>SaneVideo</strong>
-            <p>Free Mac screen and camera recorder. One click cuts the silences and ums.</p>
-          </div>
-          <span>Learn more -&gt;</span>
-        </a>
-        <a class="app-card" href="https://sanesales.com">
-          <div>
-            <strong>SaneSales</strong>
-            <p>Private sales tracking for indie app and digital product sellers.</p>
-          </div>
-          <span>Learn more -&gt;</span>
-        </a>
-      </div>
-    </section>
   </main>
 
-  <footer>
+  <footer id="more-apps">
     <div class="wrap">
       <span>© 2026 SaneApps. Built by Mr. Sane.</span>
       <span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/guides">All Guides</a> · <a href="https://saneapps.com">SaneApps</a> · <a href="mailto:hi@saneapps.com">Contact</a></span>
@@ -1004,7 +962,7 @@ html {scroll-padding-bottom:110px}
   </footer>
 <!-- conversion pass 12 Dec 2026: sticky call to action (see SaneProcess outputs/conversion-pass-20261212) -->
 <div class="sane-sticky-cta" id="sane-sticky-cta" role="region" aria-label="Get SaneScan" aria-hidden="true">
-  <div class="sane-sticky-cta__text"><strong>SaneScan</strong> <span>Free download on the App Store. No account.</span></div>
+  <div class="sane-sticky-cta__text"><strong>SaneScan</strong> <span>10 free scans a month. No account.</span></div>
   <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://apps.apple.com/us/app/sanescan/id6770391054">Get SaneScan</a></div>
 </div>
 <style>
