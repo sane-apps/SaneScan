@@ -424,7 +424,10 @@
 
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      max-width: 960px;
+      margin-inline: auto;
+      scroll-margin-top: 100px;
+      grid-template-columns: minmax(0, 1fr) 280px;
       gap: 44px;
       align-items: center;
     }
@@ -435,7 +438,7 @@
       background: rgba(255,255,255,0.055);
       padding: 16px;
       box-shadow: var(--shadow);
-      max-width: 430px;
+      width: min(100%, 280px);
       justify-self: center;
     }
 
@@ -686,37 +689,12 @@
       }
       .stage-copy { grid-template-columns: 1fr; }
       section { padding: 64px 0; }
+      .split { gap: 24px; }
+      .split .section-lead { font-size: 18px; }
       .card { min-height: auto; }
       footer .wrap { display: grid; }
     }
   </style>
-<style>
-.episode, .episode * {box-sizing:border-box}
-section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c59;font:18px/28px system-ui,sans-serif;text-align:left;scroll-margin-top:76px}
-.episode .pages {max-width:1160px;margin:auto}
-.episode h2 {font:700 32px/38px system-ui,sans-serif;letter-spacing:-.03em;color:#1e2c59;margin:0 0 24px}
-.episode ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
-.episode li {border-radius:16px;overflow:hidden;background:white;margin:0;padding:0}
-.episode figure {margin:0;display:block}
-.episode figcaption {padding:16px;color:#1e2c59;font:16px/24px system-ui,sans-serif;text-align:left;margin:0}
-.episode .scene {display:flex;align-items:end;justify-content:center;min-height:0;contain:size;aspect-ratio:4/3;background:linear-gradient(#eef2f8 74%,#dce5f0 74%);padding-bottom:7%;position:relative;border:1px solid #dce5f0;border-radius:16px}
-.episode .scene img {min-width:0;object-fit:contain;width:auto;height:88%;max-width:none;margin:0;border:0;box-shadow:none}
-.episode .scene .cat {height:38%}
-.episode .scene .prop {width:36%;height:auto;align-self:center;transform:rotate(7deg)}
-.episode li:nth-child(2) {background:#0c0d22}
-.episode li:nth-child(2) figcaption {color:#eef2f8}
-.episode li:nth-child(2) .scene {background:radial-gradient(ellipse at 63% 60%,#522764,#0c0d22 72%);border:0}
-.episode .scene .guest {width:54%;height:auto;align-self:center}
-.episode li:last-child .guest {width:18%;align-self:end}
-.episode .trail {display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
-.episode a {display:inline-flex;align-items:center;min-height:44px;color:#1e2c59;text-decoration:underline;text-underline-offset:4px;font:600 16px/22px system-ui,sans-serif}
-.episode a:focus-visible {outline:3px solid #1e2c59;outline-offset:3px}
-
-@media(max-width:799px){
- section.episode {padding:40px 16px}
- .episode ol {grid-template-columns:1fr}
-}
-</style>
 </head>
 <body>
   <header>
@@ -767,32 +745,20 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
       </div>
     </section>
 
-    <section class="episode" id="dave" aria-labelledby="dave-title">
-    <div class="pages">
-      <h2 id="dave-title">Dave vs the Shoebox</h2>
-      <ol role="list">
-        <li><figure><div class="scene" role="img" aria-label="Dave holds up a receipt."><img class="" src="assets/story/dave-keen.webp" width="258" height="524" alt="Dave, keen" loading="lazy" decoding="async"><svg class="prop" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff" d="M38 12h84v128l-14-9-14 9-14-9-14 9-14-9-14 9Z"/><path d="M57 40h45M57 60h45M57 95h24"/></svg></div><figcaption>Dave needs the receipt for his broken toaster. He knows exactly which shoebox it’s in.</figcaption></figure></li>
-        <li><figure><div class="scene" role="img" aria-label="A shoebox overflows with paper."><img class="" src="assets/story/dave-hypno.webp" width="219" height="524" alt="Dave, hypnotised" loading="lazy" decoding="async"><svg class="guest" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff" d="M12 18l60 18-10 58H26Z M58 81L75 5l43 14-17 78Z M91 78l38-49 27 25-28 47Z"/><path d="M14 72h132l-9 65H23Z"/><path fill="#ff6fd8" d="M9 64h142v18H9Z"/><path d="M55 99v5m50-5v5m-38 13q13-8 26 0" fill="none"/></svg></div><figcaption>The shoebox contains six years of receipts. And one shoelace.</figcaption></figure></li>
-        <li><figure><div class="scene" role="img" aria-label="Dave and Mr. Sane, wearing his gold monocle, find the receipt."><img class="" src="assets/story/dave-calm.webp" width="219" height="524" alt="Dave, calm again" loading="lazy" decoding="async"><img class="cat" src="assets/story/mr-sane-paw.webp" width="364" height="381" alt="Mr. Sane in his gold monocle" loading="lazy" decoding="async"><svg class="guest" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff" d="M12 18l60 18-10 58H26Z M58 81L75 5l43 14-17 78Z M91 78l38-49 27 25-28 47Z"/><path d="M14 72h132l-9 65H23Z"/><path fill="#ff6fd8" d="M9 64h142v18H9Z"/><path d="M55 99v5m50-5v5m-38 13q13-8 26 0" fill="none"/></svg></div><figcaption>This time Dave scans the receipt with SaneScan. Next time he can search the PDF for “toaster”.</figcaption></figure></li>
-      </ol>
-      <div class="trail"><a href="#screens">See how scanning works</a><a href="https://saneapps.com/#episodes">All Dave stories</a></div>
-    </div>
-  </section>
-
     <section class="wrap" id="screens">
-      <div class="split">
+      <div class="split" id="dave">
         <div>
-          <h2>For the papers that matter.</h2>
-          <p class="section-lead">Contracts, intake forms, signed packets, tax papers, receipts and family photos deserve better than a sign-up form and a cloud upload. SaneScan keeps them on your device and under your control.</p>
+          <h2>Dave vs <span class="gradient-text">the Shoebox</span></h2>
+          <p class="section-lead">Dave needs the payment terms in his contract. The Shoebox offers six years of receipts and one shoelace.</p>
           <ul class="list">
-            <li><span class="check">✓</span><span>Capture crisp pages with Apple's own document scanner.</span></li>
-            <li><span class="check">✓</span><span>Bring in old photos from your Photos library, in batches.</span></li>
-            <li><span class="check">✓</span><span>Get the text from every page, then send a searchable PDF anywhere with the share sheet.</span></li>
+            <li><span class="check">✓</span><span>Scan the contract with SaneScan.</span></li>
+            <li><span class="check">✓</span><span>Review the text SaneScan reads on your iPhone or iPad.</span></li>
+            <li><span class="check">✓</span><span>Save the PDF. Next time, search for “payment” to jump to the right section.</span></li>
           </ul>
           <p class="section-cta"><a href="https://apps.apple.com/us/app/sanescan/id6770391054" data-appstore-ios-link data-appstore-ios-url="https://apps.apple.com/us/app/sanescan/id6770391054">Download SaneScan Free <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="showcase">
-          <picture><source srcset="/assets/iphone-detail.webp?v=20261128-opt" type="image/webp"><img src="/assets/iphone-detail.png?v=20261128-opt" alt="SaneScan document detail showing recognized text and PDF export" width="1242" height="2688" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="/assets/iphone-detail.webp?v=20261128-opt" type="image/webp"><img src="/assets/iphone-detail.png?v=20261128-opt" alt="SaneScan showing a scanned contract with payment terms and recognized text below" width="1242" height="2688" loading="lazy" decoding="async"></picture>
         </div>
       </div>
     </section>
