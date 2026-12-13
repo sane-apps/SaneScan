@@ -745,6 +745,7 @@ html {scroll-padding-bottom:110px}
 <style>
 main section.wrap:not(.hero) { padding-block: 32px; }
 </style>
+  <link rel="preload" as="image" href="/films/a4cdc74d/9x16.webp" media="(max-width:600px) and (orientation:portrait)" fetchpriority="high">
 </head>
 <body>
   <header>
@@ -775,11 +776,11 @@ main section.wrap:not(.hero) { padding-block: 32px; }
       </div>
 
       <div class="dave-film">
-  <video controls playsinline preload="none" poster="/films/a4cdc74d/16x9.jpg" aria-label="Dave vs. The Shoebox. Dave needs one receipt. See how SaneScan turns a scan into a searchable PDF.">
+  <video controls playsinline preload="none" aria-label="Dave vs. The Shoebox. Dave needs one receipt. See how SaneScan turns a scan into a searchable PDF.">
     <source media="(max-width:600px) and (orientation:portrait)" src="/films/a4cdc74d/9x16.mp4" type="video/mp4">
     <source src="/films/a4cdc74d/16x9.mp4" type="video/mp4">
   </video>
-  <button hidden class="film-cover" type="button" aria-label="Find one receipt in a shoebox">
+  <button hidden class="film-cover" type="button">
     <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#071329" fill-opacity=".85" stroke="currentColor" stroke-width="3"/><path fill="currentColor" d="M32 23L59 40L32 57Z"/></svg>
     <strong>Find one receipt in a shoebox<small>Watch · 44 sec</small></strong>
   </button>
@@ -792,7 +793,7 @@ main section.wrap:not(.hero) { padding-block: 32px; }
   const portrait = matchMedia(video.querySelector('source').media);
   function reset() {
     video.controls = false;
-    video.poster = '/films/a4cdc74d/' + (portrait.matches ? '9x16' : '16x9') + '.jpg';
+    video.poster = '/films/a4cdc74d/' + (portrait.matches ? '9x16.webp' : '16x9.jpg');
     cover.hidden = false;
   }
   reset();
