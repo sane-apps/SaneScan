@@ -155,8 +155,8 @@ product_quality_checklist:
   required_evidence_types: [metadata, screenshot]
 - id: funnel-01
   category: funnel
-  question: Can analytics distinguish App Store installs, paywall shown, products loaded, purchase tapped, cancelled, failed, completed, and restored?
-  surfaces: [Telemetry, Paywall, Purchase flow]
+  question: Does the app send no usage or purchase-funnel events (the funnel is read from App Store Connect), with the privacy pages saying so?
+  surfaces: [Privacy, Paywall, Purchase flow]
   required_evidence_types: [event_schema, runtime]
 actions:
 - id: empty-library-scan-import-actions

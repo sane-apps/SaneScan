@@ -13,11 +13,9 @@ SaneScan does not collect:
 - Advertising identifiers
 - Accounts or profile information
 
-SaneScan may send limited aggregate purchase-flow diagnostics, such as
-paywall shown, product loaded, purchase cancelled, purchase failed, purchase
-completed, and restore completed. These events do not include scan contents,
-OCR text, photos, email addresses, account identifiers, device identifiers, or
-session identifiers.
+SaneScan sends no usage counts or analytics. Earlier versions sent a few
+anonymous purchase-flow events, such as product loaded and restore completed;
+current versions send none.
 
 ## Local Data
 

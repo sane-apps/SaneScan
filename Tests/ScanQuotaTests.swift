@@ -140,38 +140,24 @@ struct ScanQuotaTests {
         #expect(!PurchaseManager.purchaseFailedMessage.localizedCaseInsensitiveContains("App Store Connect"))
     }
 
-    @Test func appStorePurchaseFunnelEventNamesAreStable() {
-        #expect(PurchaseFunnelEvent.paywallShown.rawValue == "paywall_shown")
-        #expect(PurchaseFunnelEvent.productLoaded.rawValue == "product_loaded")
-        #expect(PurchaseFunnelEvent.productLoadFailed.rawValue == "product_load_failed")
-        #expect(PurchaseFunnelEvent.purchaseStarted.rawValue == "purchase_started")
-        #expect(PurchaseFunnelEvent.purchaseCompleted.rawValue == "purchase_completed")
-        #expect(PurchaseFunnelEvent.purchaseCancelled.rawValue == "purchase_cancelled")
-        #expect(PurchaseFunnelEvent.purchasePending.rawValue == "purchase_pending")
-        #expect(PurchaseFunnelEvent.purchaseFailed.rawValue == "purchase_failed")
-        #expect(PurchaseFunnelEvent.restoreCompleted.rawValue == "restore_completed")
-        #expect(PurchaseFunnelEvent.restoreFailed.rawValue == "restore_failed")
-    }
-
-    @Test func appStorePurchaseFunnelPayloadIsAggregateOnly() {
-        let payload = SaneScanEventTracker.telemetryPayload(
-            event: PurchaseFunnelEvent.paywallShown.rawValue,
-            appVersion: "1.0",
-            build: "100",
-            osVersion: "18.5.0"
-        )
-
-        #expect(payload["app"] == "sanescan")
-        #expect(payload["event"] == "paywall_shown")
-        #expect(payload["platform"] == "ios")
-        #expect(payload["channel"] == "app_store")
-        #expect(payload["app_version"] == "1.0")
-        #expect(payload["build"] == "100")
-        #expect(payload["os_version"] == "18.5.0")
-        #expect(!payload.keys.contains("email"))
-        #expect(!payload.keys.contains("user_id"))
-        #expect(!payload.keys.contains("device_id"))
-        #expect(!payload.keys.contains("session_id"))
+    /// Owner decision, 17 Dec 2026: no usage counts in any channel. SaneScan used to send its own
+    /// purchase-funnel events to dist.saneapps.com; nothing in the app may send them now.
+    @Test func appSendsNoUsageEvents() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        var checked = 0
+        for folder in ["Core", "iOS", "SaneScan"] {
+            let dir = root.appendingPathComponent(folder)
+            guard let files = FileManager.default.enumerator(at: dir, includingPropertiesForKeys: nil) else { continue }
+            for case let file as URL in files where file.pathExtension == "swift" {
+                let text = try String(contentsOf: file, encoding: .utf8)
+                #expect(!text.contains("dist.saneapps.com"), "\(file.lastPathComponent)")
+                #expect(!text.contains("api/event"), "\(file.lastPathComponent)")
+                #expect(!text.contains("EventTracker"), "\(file.lastPathComponent)")
+                #expect(!text.contains("trackFunnel"), "\(file.lastPathComponent)")
+                checked += 1
+            }
+        }
+        #expect(checked > 5)
     }
 
     @Test func appStoreProductCatalogOnlyRequestsApprovedAnnualProduct() {

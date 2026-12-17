@@ -161,14 +161,14 @@ class SaneScanCustomerUIActionSweep
       ]
     },
     'funnel-01' => {
-      evidence: ['App Store funnel events cover paywall shown, product loaded/failed, purchase started/completed/cancelled/pending/failed, and restore completed/failed with aggregate-only payload tests.'],
-      paths: ['Core/Services/PurchaseManager.swift', 'Tests/ScanQuotaTests.swift', 'PRIVACY.md', 'website/privacy/index.html'],
+      # Owner decision, 17 Dec 2026: no usage counts in any channel. The purchase funnel is read
+      # from App Store Connect, never from in-app events.
+      evidence: ['The app sends no usage or purchase-funnel events; a source test bars the endpoint and the privacy pages say so. The funnel is read from App Store Connect analytics.'],
+      paths: ['Tests/ScanQuotaTests.swift', 'PRIVACY.md', 'website/privacy/index.html'],
       required: [
-        ['Core/Services/PurchaseManager.swift', 'case paywallShown = "paywall_shown"'],
-        ['Core/Services/PurchaseManager.swift', 'recordPaywallShown'],
-        ['Core/Services/PurchaseManager.swift', '"channel": "app_store"'],
-        ['Tests/ScanQuotaTests.swift', 'appStorePurchaseFunnelPayloadIsAggregateOnly'],
-        ['PRIVACY.md', 'limited aggregate purchase-flow diagnostics']
+        ['Tests/ScanQuotaTests.swift', 'appSendsNoUsageEvents'],
+        ['PRIVACY.md', 'SaneScan sends no usage counts or analytics'],
+        ['website/privacy/index.html', 'The app sends no usage counts or analytics']
       ]
     }
   }.freeze
