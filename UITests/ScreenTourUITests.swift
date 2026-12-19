@@ -38,6 +38,8 @@ final class ScreenTourUITests: XCTestCase {
     func testLibraryAndDetail() {
         launch(["--sanescan-reset-library", "--sanescan-ui-fixtures"])
         XCTAssertTrue(app.buttons["Contract Packet"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["sticky-donate-card"].exists)
+        XCTAssertFalse(app.buttons["sticky-donate"].exists, "Donate is shown twice")
         snap("04-library")
         app.swipeUp()
         snap("05-library-scrolled")
@@ -49,6 +51,13 @@ final class ScreenTourUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Delete"].waitForNonExistence(timeout: 5))
         rotate(.landscapeLeft)
         snap("07-library-landscape")
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            app.swipeUp()
+            XCTAssertTrue(app.buttons["sticky-donate"].waitForExistence(timeout: 5), "No way to donate once the card has scrolled away")
+            snap("07b-library-landscape-scrolled")
+            app.swipeDown()
+            XCTAssertTrue(app.buttons["sticky-donate"].waitForNonExistence(timeout: 5), "Donate is shown twice")
+        }
         rotate(.portrait)
 
         app.buttons["Contract Packet"].tap()

@@ -13,6 +13,10 @@ struct ContentView: View {
     @State private var showPaywall = false
     @State private var isWorking = false
     @State private var errorMessage: String?
+    @State private var supportCardVisible = true
+
+    /// The library's support card already has a Donate button, so the strip waits until it scrolls away.
+    private var showsDonateBar: Bool { library.documents.isEmpty || !supportCardVisible }
 
     var body: some View {
         NavigationStack {
@@ -20,7 +24,7 @@ struct ContentView: View {
                 SaneScanTheme.appBackground.ignoresSafeArea()
                 mainContent
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) { donateBar }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if showsDonateBar { donateBar } }
             .navigationTitle("SaneScan")
             .navigationBarTitleDisplayMode(.large)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -94,7 +98,8 @@ struct ContentView: View {
                 onScan: startDocumentScan,
                 onImport: startPhotoImport,
                 onSelect: { selectedDocument = $0 },
-                onDelete: { library.delete($0) }
+                onDelete: { library.delete($0) },
+                supportCardVisible: $supportCardVisible
             )
         }
     }
@@ -226,6 +231,7 @@ private struct LibraryView: View {
     let onImport: () -> Void
     let onSelect: (ScanDocument) -> Void
     let onDelete: (ScanDocument) -> Void
+    @Binding var supportCardVisible: Bool
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     /// Two columns of scans where there is room, lined up with the two buttons above them.
@@ -237,6 +243,14 @@ private struct LibraryView: View {
         ScrollView {
             VStack(spacing: 14) {
                 QuotaCard(quota: quota, isPro: isPro, onUpgrade: onUpgrade)
+                    .background {
+                        GeometryReader { card in
+                            let visible = card.frame(in: .scrollView(axis: .vertical)).maxY > 0
+                            Color.clear
+                                .onAppear { supportCardVisible = visible }
+                                .onChange(of: visible) { _, now in supportCardVisible = now }
+                        }
+                    }
 
                 ScanImportButtons(onScan: onScan, onImport: onImport)
 
