@@ -65,17 +65,20 @@ final class ScreenTourUITests: XCTestCase {
     }
 
     func testLargeText() {
-        launch(["--sanescan-reset-library", "--sanescan-ui-fixtures", "--sanescan-large-text-preview"])
+        launch(["--sanescan-reset-library", "--sanescan-ui-fixtures"] + largeText)
         XCTAssertTrue(app.buttons["Contract Packet"].waitForExistence(timeout: 10))
         snap("11-library-large-text")
         app.buttons["Contract Packet"].tap()
         XCTAssertTrue(app.buttons["export-button"].waitForExistence(timeout: 10))
         app.swipeUp()
         snap("12-detail-large-text")
-        launch(["--sanescan-reset-library", "--sanescan-large-text-preview"])
+        launch(["--sanescan-reset-library"] + largeText)
         XCTAssertTrue(app.staticTexts["empty-title"].waitForExistence(timeout: 10))
         snap("13-empty-large-text")
     }
+
+    /// The phone's own text size setting, so sheets grow too.
+    private let largeText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
 
     private func launch(_ arguments: [String]) {
         app.launchArguments = arguments
@@ -93,15 +96,21 @@ final class ScreenTourUITests: XCTestCase {
         XCTAssertEqual(result, .completed, "The screen did not turn")
     }
 
+    /// Now and then the simulator hands back a one-pixel picture.
+    private func isWholeScreen(_ png: Data) -> Bool {
+        (UIImage(data: png)?.size.width ?? 0) > 100
+    }
+
     /// Saves the picture once two in a row match, so a moving animation is never what gets judged.
     private func snap(_ name: String) {
         var last = XCUIScreen.main.screenshot().pngRepresentation
         let settled = NSPredicate { _, _ in
             let next = XCUIScreen.main.screenshot().pngRepresentation
             defer { last = next }
-            return next == last
+            return next == last && self.isWholeScreen(next)
         }
-        _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: settled, object: nil)], timeout: 6)
+        _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: settled, object: nil)], timeout: 10)
+        XCTAssertTrue(isWholeScreen(last), "\(name): the picture came out empty")
         do {
             try last.write(to: directory.appendingPathComponent("\(name).png"))
         } catch {

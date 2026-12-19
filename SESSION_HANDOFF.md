@@ -1,3 +1,9 @@
+## 2026-12-19 — Screen tour and layout polish (branch polish/sanescan-1218)
+
+- `UITests/ScreenTourUITests.swift` and `scripts/screen_tour.sh OUTPUT_DIR [device...]` photograph every screen on a small iPhone, a Pro Max and a 13-inch iPad. Large-text photos use the phone's own text size setting, so sheets grow too.
+- Layout fixes in `iOS/Views`: Donate has its own strip, the library uses two columns on wide screens, the empty library sits side by side on a sideways iPhone, page margins line up with the large title, the support card stacks when its words do not fit, and buttons grow with the text size.
+- `PaywallView` cannot be reached in the app (nothing sets `showPaywall`), so it was not photographed or changed.
+
 ## 2026-09-07 — Free-release startup no longer starts StoreKit
 
 - Removed unused PurchaseManager from the app root and ContentView. Library load and test fixture setup remain; launch no longer loads subscription products, listens for purchase transactions, or sends product-load funnel events. Existing scan/import/OCR/PDF behavior and Donate controls are unchanged.

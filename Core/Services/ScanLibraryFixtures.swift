@@ -133,13 +133,13 @@ extension ScanLibrary {
         drawAccentBar(x: 222, y: 215, width: 310)
         drawText("INDEPENDENT SERVICES AGREEMENT", x: 222, y: 270, size: 36, weight: .bold)
         drawText("Sample Client LLC", x: 222, y: 334, size: 26, weight: .semibold)
-        drawText("Agreement No. SC-2026-0517", x: 720, y: 334, size: 22, weight: .medium)
+        drawText("Agreement No. SC-2026-0517", x: 676, y: 334, size: 22, weight: .medium)
         drawRule(y: 390)
 
         let rows = [
             ("Effective date", "May 17, 2026"),
             ("Vendor", "Example Studio Co."),
-            ("Services", "Document cleanup, OCR review, and PDF archive delivery"),
+            ("Services", "Cleanup, OCR review and PDF archive delivery"),
             ("Project total", "$4,800.00")
         ]
         var currentY = 430
@@ -169,7 +169,7 @@ extension ScanLibrary {
         )
 
         drawSignatureLine(label: "Client signature", x: 222, y: 1210)
-        drawSignatureLine(label: "Vendor signature", x: 650, y: 1210)
+        drawSignatureLine(label: "Vendor signature", x: 668, y: 1210)
         drawText("SAMPLE DOCUMENT - FICTIONAL DATA", x: 222, y: 1322, size: 18, weight: .bold, color: .gray)
     }
 
@@ -216,14 +216,14 @@ extension ScanLibrary {
         }
 
         drawText("Reason for visit", x: 222, y: 1035, size: 24, weight: .semibold)
-        drawBox(CGRect(x: 222, y: 1082, width: 700, height: 150))
+        drawBox(CGRect(x: 222, y: 1082, width: 756, height: 150))
         drawCheckbox(x: 222, y: 1265)
         drawText("I confirm this sample information is accurate.", x: 315, y: 1280, size: 22, weight: .medium)
     }
 
     private func drawSection(_ heading: String, body: String, y yPosition: Int) {
         drawText(heading, x: 222, y: yPosition, size: 25, weight: .bold)
-        drawMultilineText(body, x: 222, y: yPosition + 40, width: 710, size: 22)
+        drawMultilineText(body, x: 222, y: yPosition + 40, width: 756, size: 22)
     }
 
     private func drawSignatureLine(label: String, x xPosition: Int, y yPosition: Int) {
@@ -239,7 +239,7 @@ extension ScanLibrary {
     private func drawRule(
         y yPosition: Int,
         x xPosition: Int = 222,
-        width: Int = 710,
+        width: Int = 756,
         color: UIColor = .black,
         lineWidth: CGFloat = 3
     ) {
