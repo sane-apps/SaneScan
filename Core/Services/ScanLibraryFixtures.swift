@@ -6,7 +6,7 @@ extension ScanLibrary {
             resetForUITesting()
         }
         guard arguments.contains("--sanescan-ui-fixtures") else { return }
-        installFixtureDocuments()
+        installFixtureDocuments(longLibrary: arguments.contains("--sanescan-long-library"))
     }
 
     func resetForUITesting() {
@@ -18,8 +18,8 @@ extension ScanLibrary {
         try? save()
     }
 
-    func installFixtureDocuments() {
-        let documents = [
+    func installFixtureDocuments(longLibrary: Bool = false) {
+        var documents = [
             fixtureDocument(
                 title: "Contract Packet",
                 filename: "fixture-contract-packet.jpg",
@@ -45,6 +45,14 @@ extension ScanLibrary {
                 style: .form
             )
         ]
+
+        // A two-column phone needs enough rows to scroll the support card offscreen.
+        if longLibrary {
+            for (index, title) in ["Lease", "Estimate", "Warranty", "Invoice", "Travel Policy", "Work Order"].enumerated() {
+                documents.append(fixtureDocument(title: title, filename: "fixture-extra-\(index).jpg",
+                                                 recognizedText: title, style: .contract))
+            }
+        }
 
         do {
             for document in documents {

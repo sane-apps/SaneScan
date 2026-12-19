@@ -5,6 +5,11 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 out="${1:?usage: screen_tour.sh OUTPUT_DIR [device ...]}"
 shift
+mkdir -p "$out"
+out="$(cd "$out" && pwd -P)"
+expected=(01-empty-library 02-empty-library-landscape 03-photo-picker 04-library 05-library-scrolled
+          06-row-menu 07-library-landscape 08-detail 09-detail-text 10-share-sheet
+          11-library-large-text 12-detail-large-text 13-empty-large-text)
 small="SaneScan Tour Small iPhone"
 derived="build/ScreenTourDerivedData"
 if [[ $# -gt 0 ]]; then devices=("$@"); else devices=("$small" "iPhone 17 Pro Max" "iPad Pro 13-inch (M5)"); fi
@@ -27,11 +32,25 @@ nice -n 10 xcodebuild build-for-testing -quiet -project SaneScan.xcodeproj -sche
 status=0
 for device in "${devices[@]}"; do
   echo "== $device"
-  TEST_RUNNER_SANESCAN_TOUR_DIR="$out/${device// /-}" nice -n 10 xcodebuild test-without-building \
+  dir="$out/${device// /-}"
+  # Never mix previous photos with a partial or skipped run.
+  mkdir "$dir" || exit 1
+  rc=0
+  TEST_RUNNER_SANESCAN_TOUR_DIR="$dir" nice -n 10 xcodebuild test-without-building \
     -project SaneScan.xcodeproj -scheme SaneScan -destination "platform=iOS Simulator,name=$device" \
-    -derivedDataPath "$derived" -only-testing:SaneScanUITests/ScreenTourUITests 2>&1 |
-    grep -E "error:|Test Case.*(passed|failed|skipped)|Executed" || true
-  [[ "${PIPESTATUS[0]}" -eq 0 ]] || status=1
+    -derivedDataPath "$derived" -only-testing:SaneScanUITests/ScreenTourUITests >"$dir/test.log" 2>&1 || rc=$?
+  grep -E "error:|Test Case.*(passed|failed|skipped)|Executed" "$dir/test.log" || true
+  echo "$rc" >"$dir/xcodebuild.rc"
+  shots=("${expected[@]}")
+  [[ "$device" == iPad* ]] || shots+=(07b-library-landscape-scrolled)
+  for shot in "${shots[@]}"; do
+    if [[ ! -s "$dir/$shot.png" ]]; then
+      echo "Missing screenshot: $dir/$shot.png" >&2
+      if (( rc == 0 )); then rc=1; fi
+    fi
+  done
+  echo "$rc" >"$dir/tour.rc"
+  if (( rc != 0 )); then status=$rc; fi
   xcrun simctl shutdown "$device" >/dev/null 2>&1 || true
 done
 find "$out" -name '*.png' | sort

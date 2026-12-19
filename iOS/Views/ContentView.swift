@@ -332,22 +332,6 @@ private struct QuotaCard: View {
     }
 }
 
-private struct ProStatusPill: View {
-    var body: some View {
-        Text("Active")
-            .font(.system(size: 16, weight: .bold))
-            .foregroundStyle(SaneScanTheme.primaryText)
-            .padding(.horizontal, 18)
-            .frame(height: 44)
-            .background(SaneScanTheme.panelGradient, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(SaneScanTheme.green.opacity(0.5), lineWidth: 1)
-            )
-            .accessibilityIdentifier("pro-active-pill")
-    }
-}
-
 private struct ScanRow: View {
     let document: ScanDocument
 

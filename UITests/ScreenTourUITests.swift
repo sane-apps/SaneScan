@@ -12,7 +12,7 @@ final class ScreenTourUITests: XCTestCase {
         try XCTSkipIf(path.isEmpty, "Set SANESCAN_TOUR_DIR to run the screen tour")
         directory = URL(fileURLWithPath: path, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        continueAfterFailure = true
+        continueAfterFailure = false
         app = XCUIApplication()
         XCUIDevice.shared.orientation = .portrait
     }
@@ -36,26 +36,26 @@ final class ScreenTourUITests: XCTestCase {
     }
 
     func testLibraryAndDetail() {
-        launch(["--sanescan-reset-library", "--sanescan-ui-fixtures"])
+        launch(["--sanescan-reset-library", "--sanescan-ui-fixtures", "--sanescan-long-library"])
         XCTAssertTrue(app.buttons["Contract Packet"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["sticky-donate-card"].exists)
         XCTAssertFalse(app.buttons["sticky-donate"].exists, "Donate is shown twice")
         snap("04-library")
-        app.swipeUp()
+        scrollLibrary(up: true)
         snap("05-library-scrolled")
-        app.swipeDown()
+        scrollLibrary(up: false)
         app.buttons["Tax Receipt"].press(forDuration: 1.2)
         XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 5))
         snap("06-row-menu")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.18)).tap()
         XCTAssertTrue(app.buttons["Delete"].waitForNonExistence(timeout: 5))
         rotate(.landscapeLeft)
         snap("07-library-landscape")
         if UIDevice.current.userInterfaceIdiom == .phone {
-            app.swipeUp()
+            scrollLibrary(up: true)
             XCTAssertTrue(app.buttons["sticky-donate"].waitForExistence(timeout: 5), "No way to donate once the card has scrolled away")
             snap("07b-library-landscape-scrolled")
-            app.swipeDown()
+            scrollLibrary(up: false)
             XCTAssertTrue(app.buttons["sticky-donate"].waitForNonExistence(timeout: 5), "Donate is shown twice")
         }
         rotate(.portrait)
@@ -71,6 +71,15 @@ final class ScreenTourUITests: XCTestCase {
             .matching(NSPredicate(format: "label IN {'Copy', 'Save to Files', 'AirDrop'}")).firstMatch
         XCTAssertTrue(shareAction.waitForExistence(timeout: 20))
         snap("10-share-sheet")
+    }
+
+    // Start inside the list, clear of the navigation bar and bottom Donate strip.
+    private func scrollLibrary(up: Bool) {
+        let list = app.scrollViews["library-view"]
+        let top = list.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.26))
+        let bottom = list.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.74))
+        (up ? bottom : top).press(forDuration: 0.05, thenDragTo: up ? top : bottom,
+                                  withVelocity: .fast, thenHoldForDuration: 0)
     }
 
     func testLargeText() {
