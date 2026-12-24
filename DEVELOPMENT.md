@@ -31,9 +31,9 @@ ssh mini 'xcrun simctl list devices available'
 ## Testing Notes
 
 - Unit tests live in `Tests/`.
-- UI tests live in `UITests/` and cover the empty library, fixture library detail, native PDF share sheet, and paywall unavailable state.
+- UI tests live in `UITests/` and cover the empty library, fixture library detail, native PDF share sheet, and free library and optional donation controls.
 - UI/runtime camera proof needs a real device because `VNDocumentCameraViewController` is not available on all simulators.
-- Simulator proof should still cover launch, Photos import UI, library display, paywall UI, PDF export code paths where possible.
+- Simulator proof should still cover launch, Photos import UI, library display, donation controls, PDF export code paths where possible.
 
 ## Product Quality Gate
 
@@ -46,6 +46,17 @@ ruby scripts/customer_ui_action_sweep.rb
 ruby ../../infra/SaneProcess/scripts/appstore_public_screenshot_audit.rb \
   --project-root /Users/stephansmac/SaneApps/apps/SaneScan --country us
 ```
+
+For capture only, run with `SANESCAN_CAPTURE_ONLY=1` and set
+`SANESCAN_SIMULATOR_UDID` to the intended simulator. This writes observations
+without release receipts. Review all eight native captures before any upload.
+After approved delivery, record the actual App Store Connect response data in
+`outputs/customer-ui/app-store-screenshot-review.json`. Use string app ID
+`6770391054` in `app_id`, boolean `reviewed`, and a `screenshots` map keyed by
+each relative image path. Each entry needs its distinct App Store screenshot
+`id`, the reviewed file's `reviewed_sha256`, and the returned `attributes`
+including `sourceFileChecksum` and `assetDeliveryState.state`. A connected
+device alone cannot verify VisionKit. Capture an actual iPhone scan separately.
 
 The checklist has 30+ hard questions across product fit, first run, core
 workflow, visual proof, marketing parity, monetization, accessibility,

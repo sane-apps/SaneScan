@@ -50,8 +50,8 @@ product_quality_checklist:
   required_evidence_types: [runtime, actual_output]
 - id: core-quota-01
   category: core_workflow
-  question: Are Basic limits and Pro gates clear before the user hits a quota wall?
-  surfaces: [Library, Paywall, Pro gate]
+  question: Can customers access scan tools without a purchase?
+  surfaces: [Library, Donate]
   required_evidence_types: [copy, test]
 - id: visual-proof-01
   category: visual_evidence
@@ -90,28 +90,28 @@ product_quality_checklist:
   required_evidence_types: [api_response, url_check]
 - id: monetization-01
   category: monetization
-  question: Does the paywall show the real subscription period, price, renewal behavior, cancellation path, and value proposition before purchase?
-  surfaces: [Paywall]
-  required_evidence_types: [screenshot, StoreKit]
+  question: Does the library show free access and optional Donate without Upgrade?
+  surfaces: [Library]
+  required_evidence_types: [screenshot, runtime]
 - id: monetization-02
   category: monetization
-  question: Are Terms, Privacy, and Restore Purchases visible and functional inside the paywall flow?
-  surfaces: [Paywall]
-  required_evidence_types: [runtime, link_check]
+  question: Does Donate target GitHub Sponsors while scan tools remain unlocked?
+  surfaces: [Library, Donate]
+  required_evidence_types: [source_guard, runtime]
 - id: monetization-03
   category: monetization
-  question: Can a sandbox purchase or purchase-failure path be completed without trapping the user in loading or unavailable state?
-  surfaces: [Paywall, StoreKit]
-  required_evidence_types: [sandbox_purchase, runtime]
+  question: Can users open Donate and return without making a payment?
+  surfaces: [Library, Donate]
+  required_evidence_types: [link_check, runtime]
 - id: accessibility-01
   category: accessibility
   question: Are primary controls labeled for VoiceOver and reachable in a sensible order?
-  surfaces: [Empty library, Detail, Paywall]
+  surfaces: [Empty library, Detail, Donate]
   required_evidence_types: [accessibility_snapshot]
 - id: accessibility-02
   category: accessibility
   question: Does the interface remain usable with larger Dynamic Type or accessibility text sizes?
-  surfaces: [Empty library, Detail, Paywall]
+  surfaces: [Empty library, Detail, Donate]
   required_evidence_types: [screenshot, accessibility_snapshot]
 - id: accessibility-03
   category: accessibility
@@ -135,8 +135,8 @@ product_quality_checklist:
   required_evidence_types: [runtime, test]
 - id: recovery-02
   category: error_recovery
-  question: Can users cancel native sheets, back out of detail/paywall, and recover without losing saved scans?
-  surfaces: [Native sheets, Detail, Paywall]
+  question: Can users cancel native sheets, back out of detail, and recover without losing saved scans?
+  surfaces: [Native sheets, Detail, Donate]
   required_evidence_types: [runtime, test]
 - id: performance-01
   category: performance
@@ -236,23 +236,21 @@ actions:
   expected_outputs:
   - Document detail opens with OCR text.
   - Export opens the native share sheet.
-- id: paywall-subscription-disclosure-actions
-  title: Paywall subscription purchase flow includes legal links and restore
+- id: free-library-donation-actions
+  title: Library tools remain available without a donation
   surfaces:
-  - Upgrade button
-  - SaneScan Pro paywall
+  - Fixture library
+  - Optional Donate button
   steps:
-  - Launch with fixture documents and paywall preview enabled.
-  - Tap Upgrade.
-  - Verify product option copy, subscription details, Terms of Use, Privacy Policy, Restore Purchases, and Done are visible.
-  - Verify Terms and Privacy are functional links.
+  - Launch the fixture library and inspect Donate and the free status.
+  - Open Contract Packet and return to the library without donating.
   assertions:
-  - The paywall clearly states the auto-renewable yearly subscription period and cancellation path.
-  - The purchase flow includes functional Terms of Use and Privacy Policy links inside the app.
-  - Restore Purchases remains available without buying.
+  - Donate is visible and Upgrade is absent.
+  - Scan, import and document detail remain accessible.
+  - The Donate destination is configured for GitHub Sponsors.
   evidence:
-  - Mini iOS simulator paywall screenshot.
-  - UI test assertions for subscription-disclosure, terms-of-use-link, privacy-policy-link, and restore-purchases.
+  - Mini iOS simulator library screenshot.
+  - Fixture UI assertions and the donation URL source guard.
   required_proof_level: full_runtime_completion
   required_evidence_types:
   - mini_click
@@ -264,13 +262,13 @@ actions:
   - docs_promise_drift
   - activation_noop
   functional_state:
-    description: Fixture library with paywall preview products enabled.
+    description: Fixture library in the free app.
     setup_steps:
-    - Launch with --sanescan-reset-library, --sanescan-ui-fixtures, and --sanescan-paywall-preview.
+    - Launch with --sanescan-reset-library and --sanescan-ui-fixtures.
   user_inputs:
-  - Tap Upgrade.
+  - Tap Contract Packet and then Done.
   expected_outputs:
-  - Paywall displays subscription details, legal links, restore purchases, and purchase option copy.
+  - The library shows Donate and no Upgrade button after returning from detail.
 - id: app-store-metadata-screenshot-actions
   title: App Store screenshots represent customer-facing iPhone and iPad surfaces
   surfaces:
@@ -281,7 +279,7 @@ actions:
   - Inspect every screenshot for stretched documents, distorted logos, status-bar artifacts, clipping, overlap, and unreadable text.
   - Upload the approved screenshot set to App Store Connect.
   assertions:
-  - iPhone screenshots show real scan/import/library/detail/paywall surfaces.
+  - iPhone screenshots show real scan/import/library/detail surfaces.
   - iPad screenshots are native iPad compositions, not stretched iPhone images.
   - Marketing website screenshots and App Store screenshots use the same approved icon and document-scan brand language.
   evidence:

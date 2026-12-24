@@ -80,7 +80,7 @@ appstore:
   metadata:
     ios:
       subtitle: "Private Document Scanner"
-      promotional_text: "Scan documents, receipts, forms, and old photos privately with local OCR and PDF export."
+      promotional_text: "Scan receipts, documents, forms and old photos with your iPhone. Text is read on your device, so scans are searchable and export as PDFs. No account, no SaneApps uploads."
       description: >-
         SaneScan is a private scanner for documents, receipts, forms, and old photos.
         Scan pages with Apple's system document scanner, import archive photos,
