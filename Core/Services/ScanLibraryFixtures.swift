@@ -2,6 +2,7 @@ import UIKit
 
 extension ScanLibrary {
     func installUITestFixtureIfNeeded(arguments: [String] = ProcessInfo.processInfo.arguments) {
+        guard isFixtureLibrary else { return }
         if arguments.contains("--sanescan-reset-library") {
             resetForUITesting()
         }
@@ -10,15 +11,16 @@ extension ScanLibrary {
     }
 
     func resetForUITesting() {
-        documents = []
-        scansThisMonth = 0
-        try? FileManager.default.removeItem(at: rootURL)
-        try? FileManager.default.createDirectory(at: imagesURL, withIntermediateDirectories: true)
-        try? FileManager.default.createDirectory(at: exportsURL, withIntermediateDirectories: true)
-        try? save()
+        guard renewFixtureFolder() else { return }
+        do {
+            try commit([])
+        } catch {
+            load()
+        }
     }
 
     func installFixtureDocuments() {
+        guard isFixtureLibrary else { return }
         let documents = [
             fixtureDocument(
                 title: "Contract Packet",
@@ -53,12 +55,10 @@ extension ScanLibrary {
                     try writeFixtureImage(filename: page.imageFilename, title: document.title, style: documentStyle)
                 }
             }
-            self.documents = documents
-            scansThisMonth = 0
-            try save()
+            try commit(documents)
         } catch {
-            self.documents = documents
-            scansThisMonth = 0
+            // A fixture must never leave visible rows pointing at missing pages.
+            _ = renewFixtureFolder()
         }
     }
 

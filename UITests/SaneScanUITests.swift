@@ -1,19 +1,20 @@
 import UIKit
 import XCTest
 
+@MainActor
 final class SaneScanUITests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         continueAfterFailure = false
         app = XCUIApplication()
         XCUIDevice.shared.orientation = .portrait
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         app = nil
-        super.tearDown()
+        try await super.tearDown()
     }
 
     func testEmptyLibraryPrimarySurfaces() {
@@ -116,7 +117,7 @@ final class SaneScanUITests: XCTestCase {
         paywallPreview: Bool = false,
         largeText: Bool = false
     ) {
-        app.launchArguments = []
+        app.launchArguments = ["--sanescan-ui-test"]
         if reset {
             app.launchArguments.append("--sanescan-reset-library")
         }
@@ -200,39 +201,40 @@ final class SaneScanUITests: XCTestCase {
     }
 
     private func captureVisualState(_ name: String) {
-        let fallbackDirectory = UIDevice.current.userInterfaceIdiom == .pad
-            ? "/tmp/sanescan-visual-audit-ipad"
-            : "/tmp/sanescan-visual-audit"
-        let directory = ProcessInfo.processInfo.environment["SANESCAN_SCREENSHOT_DIR"].flatMap { value in
-            value.isEmpty ? nil : value
-        } ?? fallbackDirectory
-
-        do {
-            try FileManager.default.createDirectory(
-                atPath: directory,
-                withIntermediateDirectories: true
-            )
-            let url = URL(fileURLWithPath: directory).appendingPathComponent("\(name).png")
-            try XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
-        } catch {
-            XCTFail("Could not write visual audit screenshot \(name): \(error)")
-        }
+        let screen = XCUIScreen.main.screenshot()
+        writeEvidence(
+            screen.pngRepresentation, filename: name + ".png",
+            directory: envValue("SANESCAN_SCREENSHOT_DIR"), type: "public.png"
+        )
     }
 
     private func captureAccessibilityHierarchy(_ name: String) {
-        let directory = ProcessInfo.processInfo.environment["SANESCAN_ACCESSIBILITY_DIR"].flatMap { value in
-            value.isEmpty ? nil : value
-        } ?? "/tmp/sanescan-accessibility-audit"
+        writeEvidence(
+            Data(app.debugDescription.utf8), filename: name + ".txt",
+            directory: envValue("SANESCAN_ACCESSIBILITY_DIR"), type: "public.utf8-plain-text"
+        )
+    }
 
-        do {
-            try FileManager.default.createDirectory(
-                atPath: directory,
-                withIntermediateDirectories: true
-            )
-            let url = URL(fileURLWithPath: directory).appendingPathComponent("\(name).txt")
-            try app.debugDescription.write(to: url, atomically: true, encoding: .utf8)
-        } catch {
-            XCTFail("Could not write accessibility hierarchy \(name): \(error)")
+    /// The booked sweep supplies fresh directories. An ordinary Xcode test
+    /// keeps its evidence with its own result bundle.
+    private func writeEvidence(_ data: Data, filename: String, directory: String?, type: String) {
+        guard let directory else {
+            let attachment = XCTAttachment(data: data, uniformTypeIdentifier: type)
+            attachment.name = filename
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            return
         }
+        do {
+            let folder = URL(fileURLWithPath: directory, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try data.write(to: folder.appendingPathComponent(filename), options: .withoutOverwriting)
+        } catch {
+            XCTFail("Could not save \(filename) for this run: \(error.localizedDescription)")
+        }
+    }
+
+    private func envValue(_ key: String) -> String? {
+        ProcessInfo.processInfo.environment[key].flatMap { $0.isEmpty ? nil : $0 }
     }
 }

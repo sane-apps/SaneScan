@@ -68,7 +68,16 @@ struct ContentView: View {
 
     @ViewBuilder
     private var mainContent: some View {
-        if library.documents.isEmpty {
+        if let issue = library.storageIssue {
+            ContentUnavailableView {
+                Label("Library Unavailable", systemImage: "doc.badge.ellipsis")
+            } description: {
+                Text(issue)
+            } actions: {
+                Button("Try Again") { library.load() }
+                    .accessibilityIdentifier("retry-library")
+            }
+        } else if library.documents.isEmpty {
             EmptyLibraryView(
                 onScan: startDocumentScan,
                 onImport: startPhotoImport
@@ -82,7 +91,10 @@ struct ContentView: View {
                 onScan: startDocumentScan,
                 onImport: startPhotoImport,
                 onSelect: { selectedDocument = $0 },
-                onDelete: { library.delete($0) }
+                onDelete: { document in
+                    do { try library.delete(document) }
+                    catch { errorMessage = error.localizedDescription }
+                }
             )
         }
     }
