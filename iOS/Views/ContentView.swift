@@ -13,6 +13,10 @@ struct ContentView: View {
     @State private var showPaywall = false
     @State private var isWorking = false
     @State private var errorMessage: String?
+    @State private var supportCardVisible = true
+
+    /// The library's support card already has a Donate button, so the strip waits until it scrolls away.
+    private var showsDonateBar: Bool { library.documents.isEmpty || !supportCardVisible }
 
     var body: some View {
         NavigationStack {
@@ -20,6 +24,7 @@ struct ContentView: View {
                 SaneScanTheme.appBackground.ignoresSafeArea()
                 mainContent
             }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if showsDonateBar { donateBar } }
             .navigationTitle("SaneScan")
             .navigationBarTitleDisplayMode(.large)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -45,24 +50,35 @@ struct ContentView: View {
         }
         .tint(SaneScanTheme.accent)
         .preferredColorScheme(.dark)
-        .overlay(alignment: .bottomTrailing) {
-            Button {
-                openURL(OpenSourceRelease.donationURL)
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "heart.fill")
-                        .foregroundStyle(.pink)
-                    Text("Donate")
-                }
-                .font(.headline)
-                .foregroundStyle(SaneScanTheme.primaryText)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(SaneScanTheme.premiumGradient, in: Capsule())
+    }
+
+    /// Has its own strip at the bottom, so it never covers a scan in the list.
+    private var donateBar: some View {
+        Button {
+            openURL(OpenSourceRelease.donationURL)
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "heart.fill")
+                    .foregroundStyle(.pink)
+                Text("Donate")
             }
-            .padding(18)
-            .accessibilityIdentifier("sticky-donate")
-            .accessibilityLabel("Donate")
+            .font(.headline)
+            .foregroundStyle(SaneScanTheme.primaryText)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .background(SaneScanTheme.premiumGradient, in: Capsule())
+        }
+        .accessibilityIdentifier("sticky-donate")
+        .accessibilityLabel("Donate")
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity)
+        .background {
+            SaneScanTheme.background
+                .overlay(alignment: .top) {
+                    Rectangle().fill(SaneScanTheme.hairline).frame(height: 1)
+                }
+                .ignoresSafeArea(edges: [.bottom, .horizontal])
         }
     }
 
@@ -94,7 +110,8 @@ struct ContentView: View {
                 onDelete: { document in
                     do { try library.delete(document) }
                     catch { errorMessage = error.localizedDescription }
-                }
+                },
+                supportCardVisible: $supportCardVisible
             )
         }
     }
@@ -106,7 +123,7 @@ struct ContentView: View {
                 .controlSize(.large)
                 .tint(SaneScanTheme.accent)
                 .padding(24)
-                .background(SaneScanTheme.raised, in: RoundedRectangle(cornerRadius: 8))
+                .premiumPanel()
                 .accessibilityIdentifier("working-progress")
         }
     }
@@ -166,32 +183,54 @@ struct ContentView: View {
 private struct EmptyLibraryView: View {
     let onScan: () -> Void
     let onImport: () -> Void
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    /// An iPhone on its side is too short for the stack, so the mark sits beside the words.
+    private var isShort: Bool { verticalSizeClass == .compact }
 
     var body: some View {
-        VStack(spacing: 24) {
-            Spacer(minLength: 40)
-
-            ArchiveMark(size: 142)
-
-            Text("Start your archive")
-                .font(.system(size: 40, weight: .bold))
-                .foregroundStyle(SaneScanTheme.primaryText)
-                .multilineTextAlignment(.center)
-                .shadow(color: SaneScanTheme.accentDeep.opacity(0.36), radius: 14, x: 0, y: 6)
-                .accessibilityIdentifier("empty-title")
-
-            HStack(spacing: 14) {
-                PrimaryActionButton(title: "Scan", systemImage: "camera.viewfinder", action: onScan)
-                    .accessibilityIdentifier("scan-button")
-
-                SecondaryActionButton(title: "Import", systemImage: "photo", action: onImport)
-                    .accessibilityIdentifier("import-button")
-            }
-
-            Spacer(minLength: 80)
+        let layout = isShort ? AnyLayout(HStackLayout(spacing: 32)) : AnyLayout(VStackLayout(spacing: 24))
+        layout {
+            ArchiveMark(size: isShort ? 112 : 142)
+            actions
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var actions: some View {
+        VStack(spacing: 24) {
+            Text("Start your archive")
+                .font(.system(size: isShort ? 32 : 40, weight: .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(SaneScanTheme.primaryText)
+                .shadow(color: SaneScanTheme.accentDeep.opacity(0.36), radius: 14, x: 0, y: 6)
+                .accessibilityIdentifier("empty-title")
+
+            ScanImportButtons(onScan: onScan, onImport: onImport)
+        }
+        .frame(maxWidth: 360)
+    }
+}
+
+/// Side by side, or one above the other when the text size leaves no room for both.
+private struct ScanImportButtons: View {
+    let onScan: () -> Void
+    let onImport: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    var body: some View {
+        let stacked = dynamicTypeSize.isAccessibilitySize && horizontalSizeClass == .compact
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 14)) : AnyLayout(HStackLayout(spacing: 14))
+        layout {
+            PrimaryActionButton(title: "Scan", systemImage: "camera.viewfinder", action: onScan)
+                .accessibilityIdentifier("scan-button")
+
+            SecondaryActionButton(title: "Import", systemImage: "photo", action: onImport)
+                .accessibilityIdentifier("import-button")
+        }
     }
 }
 
@@ -204,36 +243,49 @@ private struct LibraryView: View {
     let onImport: () -> Void
     let onSelect: (ScanDocument) -> Void
     let onDelete: (ScanDocument) -> Void
+    @Binding var supportCardVisible: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// Two columns of scans where there is room, lined up with the two buttons above them.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: horizontalSizeClass == .regular ? 2 : 1)
+    }
 
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 14) {
+            VStack(spacing: 14) {
                 QuotaCard(quota: quota, isPro: isPro, onUpgrade: onUpgrade)
-
-                HStack(spacing: 14) {
-                    PrimaryActionButton(title: "Scan", systemImage: "camera.viewfinder", action: onScan)
-                        .accessibilityIdentifier("scan-button")
-
-                    SecondaryActionButton(title: "Import", systemImage: "photo", action: onImport)
-                        .accessibilityIdentifier("import-button")
-                }
-                .frame(maxWidth: .infinity)
-
-                ForEach(documents) { document in
-                    ScanRow(document: document)
-                        .onTapGesture { onSelect(document) }
-                        .contextMenu {
-                            Button(role: .destructive) {
-                                onDelete(document)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
+                    .background {
+                        GeometryReader { card in
+                            let visible = card.frame(in: .scrollView(axis: .vertical)).maxY > 0
+                            Color.clear
+                                .onAppear { supportCardVisible = visible }
+                                .onChange(of: visible) { _, now in supportCardVisible = now }
                         }
-                        .accessibilityAddTraits(.isButton)
-                        .accessibilityIdentifier("scan-row-\(document.id.uuidString)")
+                    }
+
+                ScanImportButtons(onScan: onScan, onImport: onImport)
+
+                LazyVGrid(columns: columns, spacing: 14) {
+                    ForEach(documents) { document in
+                        ScanRow(document: document)
+                            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 8))
+                            .onTapGesture { onSelect(document) }
+                            .contextMenu {
+                                Button(role: .destructive) {
+                                    onDelete(document)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                                .tint(.red)
+                            }
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityIdentifier("scan-row-\(document.id.uuidString)")
+                    }
                 }
             }
-            .padding(18)
+            .titleAlignedMargins()
+            .padding(.vertical, 16)
         }
         .scrollContentBackground(.hidden)
         .background(SaneScanTheme.appBackground)
@@ -246,12 +298,34 @@ private struct QuotaCard: View {
     let isPro: Bool
     let onUpgrade: () -> Void
 
+    /// The button drops below the words when they would not fit on one line beside it.
     var body: some View {
-        HStack(spacing: 14) {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                summary
+                Spacer(minLength: 8)
+                donateButton(fillsWidth: false)
+            }
+            VStack(spacing: 14) {
+                summary.frame(maxWidth: .infinity, alignment: .leading)
+                donateButton(fillsWidth: true)
+            }
+        }
+        .padding(16)
+        .premiumPanel()
+    }
+
+    private func donateButton(fillsWidth: Bool) -> some View {
+        GradientActionPill(title: "Donate", fillsWidth: fillsWidth, action: onUpgrade)
+            .accessibilityIdentifier("sticky-donate-card")
+    }
+
+    private var summary: some View {
+        HStack(spacing: 12) {
             Image(systemName: isPro ? "checkmark.seal.fill" : "gauge.with.dots.needle.67percent")
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(isPro ? SaneScanTheme.proGradient : SaneScanTheme.archiveGradient)
-                .frame(width: 50, height: 50)
+                .frame(width: 46, height: 46)
                 .background(SaneScanTheme.blueDeep.opacity(0.74), in: RoundedRectangle(cornerRadius: 8))
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
@@ -266,30 +340,7 @@ private struct QuotaCard: View {
                     .font(.subheadline)
                     .foregroundStyle(SaneScanTheme.secondaryText)
             }
-
-            Spacer()
-
-            GradientActionPill(title: "Donate", action: onUpgrade)
-                .accessibilityIdentifier("sticky-donate-card")
         }
-        .padding(16)
-        .premiumPanel()
-    }
-}
-
-private struct ProStatusPill: View {
-    var body: some View {
-        Text("Active")
-            .font(.system(size: 16, weight: .bold))
-            .foregroundStyle(SaneScanTheme.primaryText)
-            .padding(.horizontal, 18)
-            .frame(height: 44)
-            .background(SaneScanTheme.panelGradient, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(SaneScanTheme.green.opacity(0.5), lineWidth: 1)
-            )
-            .accessibilityIdentifier("pro-active-pill")
     }
 }
 
@@ -297,9 +348,9 @@ private struct ScanRow: View {
     let document: ScanDocument
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             Image(systemName: document.mode == .photo ? "photo" : "doc.text.viewfinder")
-                .font(.title2)
+                .font(.system(size: 22))
                 .foregroundStyle(SaneScanTheme.accentSoft)
                 .frame(width: 46, height: 46)
                 .background(SaneScanTheme.blueDeep, in: RoundedRectangle(cornerRadius: 8))
@@ -311,6 +362,7 @@ private struct ScanRow: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(document.title)
                     .font(.headline)
+                    .lineLimit(2)
                     .foregroundStyle(SaneScanTheme.primaryText)
                 Text("\(document.pages.count) page\(document.pages.count == 1 ? "" : "s")")
                     .font(.subheadline)

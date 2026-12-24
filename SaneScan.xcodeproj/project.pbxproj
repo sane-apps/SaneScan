@@ -14,6 +14,7 @@
 		365882973BFF7160141D2779 /* ScanDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3486432AB83D36F8142B20C /* ScanDocument.swift */; };
 		418602D1A7D352BC77C832B8 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C318CC0480992CC23DA8F1A /* PurchaseManager.swift */; };
 		5851CD016D6BCC31CE4201FA /* ScanLibraryFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D753FEE6938F00578C83E62 /* ScanLibraryFixtures.swift */; };
+		67225D8C4DE1EEA865F1CE8B /* ScreenTourUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05365783E87911ADADCDFD10 /* ScreenTourUITests.swift */; };
 		76A29F67DEA9149D674991A7 /* SaneScan.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 8E7F0190D079B3D4A487A691 /* SaneScan.storekit */; };
 		881E83FB73518A1FEC3902E9 /* SaneScanVisualComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E1A80F7A7DAF8B2908F6BB /* SaneScanVisualComponents.swift */; };
 		88FC877173EB4E54373E8D4A /* PDFExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12720666A9F17228D1A404B6 /* PDFExportService.swift */; };
@@ -52,6 +53,7 @@
 		02217A25CAC4CA54B71DEB33 /* ScanLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanLibrary.swift; sourceTree = "<group>"; };
 		02C6F39D5FE31171E70F0D6E /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		0340AB090346A265FF4A9D7D /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
+		05365783E87911ADADCDFD10 /* ScreenTourUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTourUITests.swift; sourceTree = "<group>"; };
 		12720666A9F17228D1A404B6 /* PDFExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExportService.swift; sourceTree = "<group>"; };
 		1C1DBCD4ECEAF38A464377BE /* SaneScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaneScanApp.swift; sourceTree = "<group>"; };
 		2DAE3AC4E5CFE3BF49BA8949 /* ScanQuotaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanQuotaTests.swift; sourceTree = "<group>"; };
@@ -81,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				55A20CBBA33C2659D362B233 /* SaneScanUITests.swift */,
+				05365783E87911ADADCDFD10 /* ScreenTourUITests.swift */,
 			);
 			path = UITests;
 			sourceTree = "<group>";
@@ -180,6 +183,13 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		"TEMP_85BAD2F0-AEAF-422A-86BC-0E2562A450B9" /* .claude */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = .claude;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -245,7 +255,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					037C4DEC6E49B42DA445E8F0 = {
 						DevelopmentTeam = M78L6FXD48;
@@ -332,6 +342,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2B1DD4CCD49C9833BE770326 /* SaneScanUITests.swift in Sources */,
+				67225D8C4DE1EEA865F1CE8B /* ScreenTourUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -416,6 +427,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -496,6 +508,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -515,6 +528,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -686,6 +700,7 @@
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/SaneScan.app/SaneScan";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -705,6 +720,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -723,6 +739,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = M78L6FXD48;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

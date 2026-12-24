@@ -1,3 +1,15 @@
+## 2026-12-19 — Screen tour ready for final review
+
+The Mini run passed nine UI tests. All 41 fresh screenshots were inspected. See ~/SaneApps/outputs/visual-audit/SaneScan/full-20261218/STATUS-takeover.md and takeover.log. Ignore tour-after3.rc. Use a new output directory each time. Run bash scripts/test_screen_tour.sh for failure and freshness checks.
+
+The Pro Max fit all three original scans in landscape. The small phone stayed scrolled after the return swipe. The tour now uses nine scans, drags inside the library and taps below the status area to dismiss the menu. The iPad fits all nine rows in portrait. No duplicate Donate or Active label appeared. Live camera testing requires hardware. No release or publication.
+
+## 2026-12-19 — Screen tour and layout polish (branch polish/sanescan-1218)
+
+- `UITests/ScreenTourUITests.swift` and `scripts/screen_tour.sh OUTPUT_DIR [device...]` photograph every screen on a small iPhone, a Pro Max and a 13-inch iPad. Large-text photos use the phone's own text size setting, so sheets grow too.
+- Layout fixes in `iOS/Views`: Donate has its own strip, the library uses two columns on wide screens, the empty library sits side by side on a sideways iPhone, page margins line up with the large title, the support card stacks when its words do not fit, and buttons grow with the text size.
+- `PaywallView` cannot be reached in the app (nothing sets `showPaywall`), so it was not photographed or changed.
+
 ## 2026-09-07 — Free-release startup no longer starts StoreKit
 
 - Removed unused PurchaseManager from the app root and ContentView. Library load and test fixture setup remain; launch no longer loads subscription products, listens for purchase transactions, or sends product-load funnel events. Existing scan/import/OCR/PDF behavior and Donate controls are unchanged.

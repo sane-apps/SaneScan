@@ -87,23 +87,53 @@ struct ArchiveMark: View {
 
 struct GradientActionPill: View {
     let title: String
+    var fillsWidth = false
     let action: () -> Void
 
     var body: some View {
-        Button(title, action: action)
-            .font(.system(size: 16, weight: .bold))
-            .foregroundStyle(SaneScanTheme.primaryText)
-            .padding(.horizontal, 18)
-            .frame(height: 44)
-            .background(SaneScanTheme.premiumGradient, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(Color.white.opacity(0.24), lineWidth: 1)
-            )
+        Button(action: action) {
+            Text(title)
+                .font(.callout.bold())
+                .foregroundStyle(SaneScanTheme.primaryText)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 6)
+                .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: 44)
+                .background(SaneScanTheme.premiumGradient, in: RoundedRectangle(cornerRadius: 8))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Color.white.opacity(0.24), lineWidth: 1)
+                )
+        }
+    }
+}
+
+/// Side margins that line the page up with the large title: 20 points on wide screens, 16 on narrow ones.
+private struct TitleAlignedMargins: ViewModifier {
+    @State private var margin: CGFloat = 16
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, margin)
+            .frame(maxWidth: .infinity)
+            .background {
+                GeometryReader { page in
+                    Color.clear
+                        .onAppear { update(page.size.width) }
+                        .onChange(of: page.size.width) { _, width in update(width) }
+                }
+            }
+    }
+
+    private func update(_ width: CGFloat) {
+        margin = width >= 414 ? 20 : 16
     }
 }
 
 extension View {
+    func titleAlignedMargins() -> some View {
+        modifier(TitleAlignedMargins())
+    }
+
     func premiumPanel() -> some View {
         background(SaneScanTheme.panelGradient, in: RoundedRectangle(cornerRadius: 8))
             .overlay(
@@ -118,13 +148,16 @@ struct PrimaryActionButton: View {
     let title: String
     let systemImage: String
     let action: () -> Void
+    @ScaledMetric(relativeTo: .headline) private var textSize: CGFloat = 18
 
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: textSize, weight: .bold))
+                .lineLimit(1)
                 .foregroundStyle(SaneScanTheme.primaryText)
-                .frame(width: 142, height: 54)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 54)
         }
         .background(SaneScanTheme.premiumGradient, in: RoundedRectangle(cornerRadius: 8))
         .overlay(
@@ -139,13 +172,16 @@ struct SecondaryActionButton: View {
     let title: String
     let systemImage: String
     let action: () -> Void
+    @ScaledMetric(relativeTo: .headline) private var textSize: CGFloat = 18
 
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: textSize, weight: .bold))
+                .lineLimit(1)
                 .foregroundStyle(SaneScanTheme.primaryText)
-                .frame(width: 142, height: 54)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 54)
         }
         .background(SaneScanTheme.panelGradient, in: RoundedRectangle(cornerRadius: 8))
         .overlay(

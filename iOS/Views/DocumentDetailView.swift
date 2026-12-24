@@ -22,7 +22,8 @@ struct DocumentDetailView: View {
                             recognizedTextSection
                         }
                     }
-                    .padding()
+                    .titleAlignedMargins()
+                    .padding(.vertical, 16)
                 }
             }
             .navigationTitle(document.title)
@@ -32,7 +33,6 @@ struct DocumentDetailView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Done") { dismiss() }
-                        .foregroundStyle(SaneScanTheme.primaryText)
                         .accessibilityIdentifier("detail-done")
                 }
 
@@ -52,11 +52,7 @@ struct DocumentDetailView: View {
                         .controlSize(.large)
                         .tint(SaneScanTheme.accent)
                         .padding(24)
-                        .background(SaneScanTheme.panelGradient, in: RoundedRectangle(cornerRadius: 8))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 8)
-                                .stroke(SaneScanTheme.hairline, lineWidth: 1)
-                        )
+                        .premiumPanel()
                 }
             }
             .alert("Export failed", isPresented: errorBinding) {
@@ -69,6 +65,7 @@ struct DocumentDetailView: View {
                     .preferredColorScheme(.dark)
             }
         }
+        .tint(SaneScanTheme.accentSoft)
     }
 
     private var recognizedTextSection: some View {
@@ -82,12 +79,8 @@ struct DocumentDetailView: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding()
-        .background(SaneScanTheme.panelGradient, in: RoundedRectangle(cornerRadius: 8))
-        .overlay(
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(SaneScanTheme.hairline, lineWidth: 1)
-        )
+        .padding(16)
+        .premiumPanel()
         .accessibilityIdentifier("recognized-text")
     }
 

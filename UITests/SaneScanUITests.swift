@@ -46,7 +46,7 @@ final class SaneScanUITests: XCTestCase {
         launch(reset: true, fixtures: true)
 
         XCTAssertTrue(anyElement(id: "library-view").waitForExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["sticky-donate"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["sticky-donate-card"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Free and open source"].exists)
         XCTAssertFalse(app.buttons["Upgrade"].exists)
     }
@@ -57,7 +57,7 @@ final class SaneScanUITests: XCTestCase {
         XCTAssertTrue(anyElement(id: "library-view").waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["scan-button"].exists)
         XCTAssertTrue(app.buttons["import-button"].exists)
-        XCTAssertTrue(app.buttons["sticky-donate"].exists)
+        XCTAssertTrue(app.buttons["sticky-donate-card"].exists)
         XCTAssertTrue(app.buttons["Contract Packet"].exists)
         captureAccessibilityHierarchy("01-large-text-library")
 
@@ -69,7 +69,7 @@ final class SaneScanUITests: XCTestCase {
         captureAccessibilityHierarchy("02-large-text-detail")
 
         app.buttons["detail-done"].tap()
-        XCTAssertTrue(app.buttons["sticky-donate"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["sticky-donate-card"].waitForExistence(timeout: 5))
         captureAccessibilityHierarchy("03-large-text-library-donate")
         captureVisualState("07-large-text-donate")
     }
@@ -107,7 +107,7 @@ final class SaneScanUITests: XCTestCase {
 
         launch(reset: true, fixtures: true)
         XCTAssertTrue(anyElement(id: "library-view").waitForExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["sticky-donate"].exists)
+        XCTAssertTrue(app.buttons["sticky-donate-card"].exists)
         captureVisualState("06-donate")
     }
 
