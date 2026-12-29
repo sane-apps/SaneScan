@@ -41,7 +41,7 @@ appstore:
   app_id: "6770391054"
   # Free since 1.0.1. Version 1.0 sold this subscription.
   iap_policy: none
-  retired_product_ids: ["com.sanescan.app.pro.yearly6"]
+  retired_product_ids: ["com.sanescan.app.pro.yearly6", "com.sanescan.app.pro.annual", "com.sanescan.app.pro.yearly3", "com.sanescan.app.pro.yearly4"]
   scheme: SaneScan
   configuration: Release-AppStore
   platforms: [ios]
