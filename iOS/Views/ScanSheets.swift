@@ -6,7 +6,6 @@ struct ScanSheets: ViewModifier {
     @Binding var showPhotoPicker: Bool
     @Binding var selectedPhotos: [PhotosPickerItem]
     @Binding var selectedDocument: ScanDocument?
-    @Binding var exportedFile: SharedExport?
     @Binding var showPaywall: Bool
     let maxPhotoSelection: Int
     let createDocument: ([UIImage], ScanMode) async -> Void
@@ -37,7 +36,7 @@ struct ScanSheets: ViewModifier {
                 Task { await importPhotos(items) }
             }
             .sheet(item: $selectedDocument) { document in
-                DocumentDetailView(document: document, exportedFile: $exportedFile)
+                DocumentDetailView(document: document)
                     .preferredColorScheme(.dark)
             }
             .sheet(isPresented: $showPaywall) {

@@ -149,6 +149,16 @@ final class ScanLibrary: ObservableObject {
         return document
     }
 
+    /// Photos that can be read, and how many could not, so nothing is left out unsaid.
+    static func readableImages(from files: [Data?]) throws -> (images: [UIImage], warning: String?) {
+        let images = files.compactMap { $0.flatMap(UIImage.init(data:)) }
+        guard !images.isEmpty else { throw ScanLibraryError.imageLoadFailed }
+        let missing = files.count - images.count
+        guard missing > 0 else { return (images, nil) }
+        let verb = missing == 1 ? "was" : "were"
+        return (images, "\(missing) of \(files.count) photos couldn’t be read and \(verb) left out. The rest were imported.")
+    }
+
     func image(for page: ScanPage, enhanced: Bool = true) -> UIImage? {
         let filename = enhanced ? (page.enhancedFilename ?? page.imageFilename) : page.imageFilename
         guard let url = try? ScanStorage.pageURL(in: imagesURL, name: filename) else { return nil }

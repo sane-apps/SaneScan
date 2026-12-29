@@ -9,7 +9,6 @@ struct ContentView: View {
     @State private var showPhotoPicker = false
     @State private var selectedPhotos: [PhotosPickerItem] = []
     @State private var selectedDocument: ScanDocument?
-    @State private var exportedFile: SharedExport?
     @State private var showPaywall = false
     @State private var isWorking = false
     @State private var errorMessage: String?
@@ -35,7 +34,6 @@ struct ContentView: View {
                 showPhotoPicker: $showPhotoPicker,
                 selectedPhotos: $selectedPhotos,
                 selectedDocument: $selectedDocument,
-                exportedFile: $exportedFile,
                 showPaywall: $showPaywall,
                 maxPhotoSelection: 50,
                 createDocument: createDocument,
@@ -154,14 +152,13 @@ struct ContentView: View {
         defer { isWorking = false }
 
         do {
-            var images: [UIImage] = []
+            var files: [Data?] = []
             for item in items {
-                if let data = try await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-                    images.append(image)
-                }
+                try await files.append(item.loadTransferable(type: Data.self))
             }
-            guard !images.isEmpty else { throw ScanLibraryError.imageLoadFailed }
+            let (images, warning) = try ScanLibrary.readableImages(from: files)
             await createDocument(from: images, mode: .photo)
+            if errorMessage == nil { errorMessage = warning }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -209,8 +206,20 @@ private struct EmptyLibraryView: View {
                 .accessibilityIdentifier("empty-title")
 
             ScanImportButtons(onScan: onScan, onImport: onImport)
+
+            PrivacyPolicyLink()
         }
         .frame(maxWidth: 360)
+    }
+}
+
+private struct PrivacyPolicyLink: View {
+    var body: some View {
+        Link("Privacy Policy", destination: OpenSourceRelease.privacyURL)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(SaneScanTheme.accentSoft)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("privacy-policy")
     }
 }
 
@@ -283,6 +292,8 @@ private struct LibraryView: View {
                             .accessibilityIdentifier("scan-row-\(document.id.uuidString)")
                     }
                 }
+
+                PrivacyPolicyLink()
             }
             .titleAlignedMargins()
             .padding(.vertical, 16)

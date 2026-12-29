@@ -32,7 +32,7 @@ The app does not require an account, cloud sync, or a SaneApps server for scanni
 
 ## Purchases
 
-SaneScan uses Apple StoreKit for Pro purchases. Apple processes App Store purchases; SaneScan does not receive payment card details.
+SaneScan 1.0.1 and later are free and sell nothing. Version 1.0 offered an optional Pro subscription through Apple. Apple handled those payments, and SaneScan never received payment card details.
 
 ## Public Policy
 

@@ -1,6 +1,7 @@
 @testable import SaneScan
 import Foundation
 import Testing
+import UIKit
 
 struct ScanStorageTests {
     private func withLibrary(_ run: (inout ScanStorage, URL) throws -> Void) throws {
@@ -100,6 +101,49 @@ struct ScanStorageTests {
             #expect(throws: ScanStorageError.self) { try store.replace(with: []) }
             #expect(try Data(contentsOf: sentinel) == Data([8]))
             #expect(FileManager.default.fileExists(atPath: directory.path))
+        }
+    }
+
+    @Test func pagesFromAnInterruptedFirstScanAreRecovered() throws {
+        try withLibrary { store, index in
+            _ = try store.read()
+            let picture = try #require(UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8))
+                .image { $0.fill(CGRect(x: 0, y: 0, width: 8, height: 8)) }.jpegData(compressionQuality: 0.9))
+            let id = UUID()
+            // Eleven pages prove the order is by number. The last page has no enhanced copy yet.
+            for page in 0 ... 10 {
+                try picture.write(to: store.images.appendingPathComponent("\(id.uuidString)-\(page)-original.jpg"))
+                if page < 10 { try picture.write(to: store.images.appendingPathComponent("\(id.uuidString)-\(page)-enhanced.jpg")) }
+            }
+            let rows = try store.read()
+            #expect(rows.map(\.id) == [id])
+            #expect(rows[0].pages.map(\.imageFilename) == (0 ... 10).map { "\(id.uuidString)-\($0)-original.jpg" })
+            #expect(rows[0].pages.last?.enhancedFilename == nil)
+            #expect(!FileManager.default.fileExists(atPath: index.path))
+
+            let new = ScanDocument(title: "New", mode: .photo)
+            try store.replace(with: [new] + rows)
+            #expect(try Set(store.read().map(\.id)) == [new.id, id])
+            #expect(try FileManager.default.contentsOfDirectory(atPath: store.images.path).count == 21)
+        }
+    }
+
+    @MainActor @Test func unreadablePhotosAreReportedNotDropped() throws {
+        let picture = try #require(UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8)).image { _ in }.pngData())
+        let mixed = try ScanLibrary.readableImages(from: [picture, Data("no".utf8), nil])
+        #expect(mixed.images.count == 1)
+        #expect(mixed.warning == "2 of 3 photos couldn’t be read and were left out. The rest were imported.")
+        #expect(try ScanLibrary.readableImages(from: [picture]).warning == nil)
+        #expect(throws: ScanLibraryError.self) { _ = try ScanLibrary.readableImages(from: [nil]) }
+    }
+
+    @Test func anExportBelongsToTheScanThatStartedIt() throws {
+        let views = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("iOS/Views")
+        let detail = try String(contentsOf: views.appendingPathComponent("DocumentDetailView.swift"), encoding: .utf8)
+        #expect(detail.contains("@State private var exportedFile"))
+        #expect(detail.contains(".onDisappear { exportTask?.cancel() }"))
+        for name in ["ContentView.swift", "ScanSheets.swift"] {
+            #expect(try !String(contentsOf: views.appendingPathComponent(name), encoding: .utf8).contains("exportedFile"))
         }
     }
 }

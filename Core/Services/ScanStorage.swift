@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 enum ScanStorageError: LocalizedError {
     case unreadable, changed, unsafeFile, cleanup
@@ -41,8 +42,12 @@ struct ScanStorage {
         let bytes = try indexBytes()
         if bytes == nil {
             let names = try FileManager.default.contentsOfDirectory(atPath: images.path)
-            guard !names.contains(where: { $0.lowercased().hasSuffix(".jpg") }) else {
-                throw ScanStorageError.unreadable
+            if names.contains(where: { $0.lowercased().hasSuffix(".jpg") }) {
+                let rows = recoveredDocuments(from: names)
+                guard !rows.isEmpty else { throw ScanStorageError.unreadable }
+                // Nothing is written here. The next save records these rows.
+                snapshot = .loaded(nil)
+                return rows
             }
         }
         let decoder = JSONDecoder()
@@ -51,6 +56,36 @@ struct ScanStorage {
         guard Set(rows.map(\.id)).count == rows.count else { throw ScanStorageError.unreadable }
         snapshot = .loaded(bytes)
         return rows.sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /// Page files are saved before the first index, so closing the app during the first
+    /// scan leaves pages with no index. Their names say which scan and page they are.
+    private func recoveredDocuments(from names: [String]) -> [ScanDocument] {
+        let known = Set(names)
+        var pages: [UUID: [Int: String]] = [:]
+        for name in names where name.hasSuffix("-original.jpg") {
+            let stem = name.dropLast("-original.jpg".count)
+            guard let id = UUID(uuidString: String(stem.prefix(36))), stem.dropFirst(36).first == "-",
+                  let number = Int(stem.dropFirst(37)), number >= 0,
+                  let url = try? Self.pageURL(in: images, name: name),
+                  UIImage(contentsOfFile: url.path) != nil else { continue }
+            pages[id, default: [:]][number] = name
+        }
+        return pages.map { id, files in
+            let ordered = files.sorted { $0.key < $1.key }.map(\.value)
+            let attributes = try? FileManager.default.attributesOfItem(atPath: images.appendingPathComponent(ordered[0]).path)
+            return ScanDocument(
+                id: id, title: "Recovered Scan", mode: .document,
+                createdAt: attributes?[.creationDate] as? Date ?? Date(),
+                pages: ordered.map { original in
+                    let enhanced = original.replacingOccurrences(of: "-original.jpg", with: "-enhanced.jpg")
+                    let usable = known.contains(enhanced)
+                        && UIImage(contentsOfFile: images.appendingPathComponent(enhanced).path) != nil
+                    return ScanPage(imageFilename: original, enhancedFilename: usable ? enhanced : nil)
+                }
+            )
+        }
+        .sorted { $0.createdAt > $1.createdAt }
     }
 
     func checkWritable() throws {

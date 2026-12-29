@@ -39,7 +39,9 @@ mcps:
 appstore:
   enabled: true
   app_id: "6770391054"
-  product_id: "com.sanescan.app.pro.yearly6"
+  # Free since 1.0.1. Version 1.0 sold this subscription.
+  iap_policy: none
+  retired_product_ids: ["com.sanescan.app.pro.yearly6"]
   scheme: SaneScan
   configuration: Release-AppStore
   platforms: [ios]
@@ -93,18 +95,7 @@ appstore:
       marketing_url: "https://sanescan.saneapps.com"
   review_notes: "The app is free. Donate is optional. SaneScan is a private iOS document scanner. Every scan tool stays unlocked: document scanning, photo import, local OCR, and PDF export. No account, paywall, or in-app purchase is required. OCR and PDF export are handled locally. No server upload is used. Camera permission is requested only when starting a scan; Photos permission is requested only when importing selected photos; export uses the system share sheet."
   iap:
-    product_id: "com.sanescan.app.pro.yearly6"
-    display_name: "SaneScan Pro Annual"
-    type: auto_renewable_subscription
-    price_usd: 29.99
-    description: "Unlimited private scanning and batch import up to 50 images."
-    review_note: "SaneScan Pro Annual is an auto-renewable StoreKit subscription for unlimited private scanning and batch import up to 50 images. OCR and PDF export are handled locally. No external checkout links or license keys are used."
-  planned_iap:
-    - product_id: "com.sanescan.app.pro.lifetime"
-      display_name: "SaneScan Pro Lifetime"
-      type: non_consumable
-      price_usd: 49.99
-      description: "Lifetime unlock for unlimited private scanning and batch import up to 50 images."
+    submission: omit
   screenshots:
     ios: docs/images/screenshot-ios-*-dark.png
     ipad: docs/images/screenshot-ipad-*-dark.png

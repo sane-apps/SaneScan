@@ -4,7 +4,9 @@ struct DocumentDetailView: View {
     @EnvironmentObject private var library: ScanLibrary
     @Environment(\.dismiss) private var dismiss
     let document: ScanDocument
-    @Binding var exportedFile: SharedExport?
+    /// Kept here, not in the library, so a slow export can never open over another scan.
+    @State private var exportedFile: SharedExport?
+    @State private var exportTask: Task<Void, Never>?
     @State private var isExporting = false
     @State private var errorMessage: String?
 
@@ -38,7 +40,7 @@ struct DocumentDetailView: View {
 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        Task { await exportPDF() }
+                        exportTask = Task { await exportPDF() }
                     } label: {
                         Label("Export", systemImage: "square.and.arrow.up")
                     }
@@ -65,6 +67,7 @@ struct DocumentDetailView: View {
                     .preferredColorScheme(.dark)
             }
         }
+        .onDisappear { exportTask?.cancel() }
         .tint(SaneScanTheme.accentSoft)
     }
 
