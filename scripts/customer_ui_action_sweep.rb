@@ -585,9 +585,28 @@ class SaneScanCustomerUIActionSweep
     { path: relative(path), sha256: sha, bytes: File.size(path), width: width, height: height }
   end
 
+  # A Store picture passed off as a fresh capture must fail. The app draws still screens identically every time, so a
+  # picture committed with exactly the app code under test may honestly match; every other Store picture may not.
+  def stale_store_hashes
+    Dir.glob(File.join(@project_root, 'docs/images/screenshot-*.png')).reject { |path| store_picture_current?(path) }
+       .map { |path| Digest::SHA256.file(path).hexdigest }
+  end
+
+  def store_picture_current?(path)
+    git = ['git', '-C', @project_root]
+    top, status = Open3.capture2e(*git, 'rev-parse', '--show-toplevel')
+    return false unless status.success? && File.realpath(top.strip) == File.realpath(@project_root)
+
+    commit, status = Open3.capture2e(*git, 'log', '-1', '--format=%H', '--', path)
+    return false unless status.success? && commit.strip.match?(/\A\h{40}\z/)
+
+    _, status = Open3.capture2e(*git, 'diff', '--quiet', commit.strip, '--', path, 'Core', 'iOS', 'SaneScan', 'project.yml')
+    status.success?
+  end
+
   def device_proof!
     files = verify_producer!
-    @store_hashes = Dir.glob(File.join(@project_root, 'docs/images/screenshot-*.png')).map { |path| Digest::SHA256.file(path).hexdigest }
+    @store_hashes = stale_store_hashes
     validate_runtime_observations!
     shots = @observed_actions.transform_values { |obs| obs.fetch('validated_runtime_screenshot') }
     if shots.values.map { |shot| shot.fetch(:sha256) }.uniq.size != @mini_click_action_ids.size

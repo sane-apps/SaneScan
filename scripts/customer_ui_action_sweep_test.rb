@@ -131,6 +131,24 @@ class CustomerUIActionSweepTest < Minitest::Test
     end
   end
 
+  def test_store_picture_may_match_only_the_app_code_it_was_committed_with
+    with_repo do |dir|
+      sweep = RUNNER.new(project_root: dir)
+      picture = File.join(dir, 'docs/images/screenshot-ios-01-dark.png')
+      sha = Digest::SHA256.file(picture).hexdigest
+      assert_includes sweep.send(:stale_store_hashes), sha, 'without its own history every Store picture is refused'
+      git = ->(*args) { assert system('git', '-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'core.hooksPath=/dev/null', *args, out: File::NULL) }
+      git.call('init', '-q')
+      git.call('add', '-A')
+      git.call('commit', '-qm', 'pictures and code')
+      assert_empty sweep.send(:stale_store_hashes)
+      File.open(File.join(dir, 'iOS/Views/ContentView.swift'), 'a') { |f| f.puts '// changed' }
+      assert_includes sweep.send(:stale_store_hashes), sha, 'changed code, not yet committed'
+      git.call('commit', '-qam', 'later code')
+      assert_includes sweep.send(:stale_store_hashes), sha, 'changed code, committed'
+    end
+  end
+
   def test_three_explicit_sweeps_recheck_source_and_each_saved_file_with_no_release_writes
     with_repo do |dir|
       prior = seed_receipts(dir)
