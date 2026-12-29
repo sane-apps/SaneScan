@@ -29,12 +29,27 @@ nice -n 10 xcodebuild build-for-testing -quiet -project SaneScan.xcodeproj -sche
   -destination "generic/platform=iOS Simulator" -derivedDataPath "$derived" \
   CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
 
+settle() {
+  local busy=0
+  for _ in $(seq 1 24); do
+    sleep 5
+    busy="$(ps -A -o %cpu= | awk '{sum += $1} END {print int(sum)}')"
+    if (( busy < 250 )); then break; fi
+  done
+  echo "settled at ${busy}% CPU"
+}
+
 status=0
 for device in "${devices[@]}"; do
   echo "== $device"
   dir="$out/${device// /-}"
   # Never mix previous photos with a partial or skipped run.
   mkdir "$dir" || exit 1
+  # The build and a first start each keep every core busy for about a minute. Let one settle before the next adds to it.
+  settle
+  xcrun simctl boot "$device" 2>/dev/null || true
+  xcrun simctl bootstatus "$device" >/dev/null 2>&1 || true
+  settle
   rc=0
   TEST_RUNNER_SANESCAN_TOUR_DIR="$dir" nice -n 10 xcodebuild test-without-building \
     -project SaneScan.xcodeproj -scheme SaneScan -destination "platform=iOS Simulator,name=$device" \
