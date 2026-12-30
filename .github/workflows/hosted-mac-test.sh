@@ -82,7 +82,18 @@ fi
 # Without it the tests run on the Mac itself.
 targets=(-destination "platform=macOS,arch=arm64")
 if [[ -n "${SIMULATORS:-}" ]]; then
-  runtime="$(xcrun simctl list runtimes available | awk '/^iOS/ {print $NF}' | tail -1)"
+  # Just after the Mac starts, the list can miss the newest iOS. Wait for one that matches this Xcode.
+  major="$(xcrun --sdk iphonesimulator --show-sdk-version | cut -d. -f1)"
+  for _ in $(seq 24); do
+    runtime="$(xcrun simctl list runtimes available | awk '/^iOS/ {print $NF}' | grep "iOS-$major-" | sort -t- -k3,3n -k4,4n | tail -1 || true)"
+    [[ -n "$runtime" ]] && break
+    sleep 5
+  done
+  xcrun simctl list runtimes available
+  if [[ -z "$runtime" ]]; then
+    echo "No iOS $major simulator on this image."
+    exit 1
+  fi
   targets=()
   only+=(-parallel-testing-enabled NO -disable-concurrent-destination-testing)
   while IFS= read -r model; do
