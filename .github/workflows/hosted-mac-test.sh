@@ -62,10 +62,12 @@ for name in names:
     if name not in seen:
         seen.append(name)
 half = (len(seen) + 1) // 2
-picked = seen[:half] if shard == "a" else seen[half:]
+picked = seen[:half]
+# b skips exactly what a runs, so a type this list misses still runs in b.
+flag = "-only-testing" if shard == "a" else "-skip-testing"
 out = pathlib.Path(sys.argv[1])
-out.write_text("".join(f"-only-testing:{target}/{name}\n" for name in picked))
-print(f"shard {shard} files {len(picked)} of {len(seen)}")
+out.write_text("".join(f"{flag}:{target}/{name}\n" for name in picked))
+print(f"shard {shard}: {flag} for {len(picked)} of {len(seen)} types")
 PY
   while IFS= read -r line; do
     [[ -n "$line" ]] && only+=("$line")
@@ -88,10 +90,13 @@ if [[ -n "${SIMULATORS:-}" ]]; then
     udid="$(xcrun simctl create "Hosted $model" "$model" "$runtime")"
     echo "SIMULATOR model=\"$model\" runtime=$runtime udid=$udid"
     targets+=(-destination "platform=iOS Simulator,id=$udid")
+    # A new simulator's first start takes minutes, so start it now and build meanwhile.
+    ( rc=0; xcrun simctl bootstatus "$udid" -b > /dev/null 2>&1 || rc=$?; echo "SIMULATOR_READY model=\"$model\" status=$rc after_s=$SECONDS" ) &
   done <<< "$SIMULATORS"
 fi
 
-derived="$PWD/.derived"
+# Outside the checkout: some tests scan the repo's own source files.
+derived="${RUNNER_TEMP:-/tmp}/derived"
 common=(
   -project "$PROJECT"
   -scheme "$SCHEME"
@@ -112,6 +117,9 @@ mkdir -p "$results"
 test_status="skipped"
 test_s=0
 if [[ "$build_status" -eq 0 ]]; then
+  boot_start=$(date +%s)
+  wait
+  echo "SIMULATOR_WAIT_AFTER_BUILD_S $(( $(date +%s) - boot_start ))"
   test_start=$(date +%s)
   set +e
   xcodebuild "${common[@]}" test-without-building -resultBundlePath "$results/unit.xcresult" "${only[@]}" "${signing[@]}" "${cache_args[@]}"

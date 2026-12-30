@@ -64,3 +64,4 @@ jobs:
           name: test-results
           path: ${{ runner.temp }}/test-results/*.tests.json
           retention-days: 7
+          if-no-files-found: error
