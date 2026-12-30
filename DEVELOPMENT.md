@@ -16,13 +16,13 @@ xcodebuild -project SaneScan.xcodeproj -scheme SaneScan -destination 'platform=i
 
 ## Verification
 
-Use the Mac Mini for canonical SaneApps build and simulator proof:
+Builds and simulator tests follow SaneProcess `docs/AI_RESOURCES.md`. From this checkout, before a Mini build:
 
 ```bash
-ssh mini 'cd ~/SaneApps/apps/SaneScan && xcodegen generate && xcodebuild -project SaneScan.xcodeproj -scheme SaneScan -destination "platform=iOS Simulator,name=iPhone 17 Pro" test'
+./scripts/SaneMaster.rb github_mac --app SaneScan --commit SHA
 ```
 
-If the simulator name changes, run:
+Do not prefix ruby. Exit 75 means the Mini job may start. If the simulator name changes on that path, run:
 
 ```bash
 ssh mini 'xcrun simctl list devices available'
