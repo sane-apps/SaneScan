@@ -25,3 +25,6 @@ outputs/
 .codex/research.md
 .mcp.json
 DOCS_AUDIT_FINDINGS.md
+
+# Rewritten by every release check, so the checkout stays clean (as in the other apps)
+.sane/customer_ui_action_receipt.json
