@@ -82,15 +82,20 @@ appstore:
   metadata:
     ios:
       subtitle: "Private Document Scanner"
-      promotional_text: "Scan receipts, documents, forms and old photos with your iPhone. Text is read on your device, so scans are searchable and export as PDFs. No account, no SaneApps uploads."
-      description: >-
-        SaneScan is a private scanner for documents, receipts, forms, and old photos.
-        Scan pages with Apple's system document scanner, import archive photos,
-        clean up images locally, recognize text on device, and export PDFs.
-        SaneScan does not require an account and does not upload scan contents
-        to SaneApps servers.
+      promotional_text: "Scan receipts, documents, forms and old photos with your iPhone. The text is read on your device and added to the PDF you export. No account. Nothing goes to SaneApps."
+      description: |-
+        Scan receipts, documents, forms and old photos, then share them as a PDF you can search.
+
+        Point your camera at the page. SaneScan finds the edges, cleans up the image and reads the text on your device. The text goes into the PDF, so you can search the file later.
+
+        Import old photos and papers you have already photographed.
+
+        No account. Your scans stay on your device until you share them, and they never go to SaneApps.
+
+        Every scan tool is free, with no monthly limit.
+
         Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-      keywords: "scanner,document,receipt,ocr,pdf,form,private,archive,photo scan"
+      keywords: "receipt,ocr,pdf,scan,form,photo,paper,invoice,contract,text,archive,export,tax,import,old,share"
       whats_new: "SaneScan is free. Every scan tool stays unlocked. Donate only if you want to support it."
       marketing_url: "https://sanescan.saneapps.com"
   review_notes: "The app is free. Donate is optional. SaneScan is a private iOS document scanner. Every scan tool stays unlocked: document scanning, photo import, local OCR, and PDF export. No account, paywall, or in-app purchase is required. OCR and PDF export are handled locally. No server upload is used. Camera permission is requested only when starting a scan; Photos permission is requested only when importing selected photos; export uses the system share sheet."
