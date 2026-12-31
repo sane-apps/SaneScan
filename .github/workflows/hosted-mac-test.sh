@@ -78,6 +78,13 @@ PY
   fi
 fi
 
+# LEFT_OUT names the tests that only the Mini can run, one per line. github_mac.rb checks them against its exception list.
+while IFS= read -r name; do
+  [[ -n "$name" ]] || continue
+  echo "LEFT_OUT $name"
+  only+=("-skip-testing:$name")
+done <<< "${LEFT_OUT:-}"
+
 # SIMULATORS lists device models, one per line. Each run makes fresh ones and tests them one at a time.
 # Without it the tests run on the Mac itself.
 targets=(-destination "platform=macOS,arch=arm64")
@@ -101,8 +108,7 @@ if [[ -n "${SIMULATORS:-}" ]]; then
     udid="$(xcrun simctl create "Hosted $model" "$model" "$runtime")"
     echo "SIMULATOR model=\"$model\" runtime=$runtime udid=$udid"
     targets+=(-destination "platform=iOS Simulator,id=$udid")
-    # A new simulator's first start takes minutes, so start it now and build meanwhile.
-    ( rc=0; xcrun simctl bootstatus "$udid" -b > /dev/null 2>&1 || rc=$?; echo "SIMULATOR_READY model=\"$model\" status=$rc after_s=$SECONDS" ) &
+    # Xcode starts each one when its tests begin. The one run that started both during the build hit the 45 minute limit.
   done <<< "$SIMULATORS"
 fi
 
@@ -128,15 +134,21 @@ mkdir -p "$results"
 test_status="skipped"
 test_s=0
 if [[ "$build_status" -eq 0 ]]; then
-  boot_start=$(date +%s)
-  wait
-  echo "SIMULATOR_WAIT_AFTER_BUILD_S $(( $(date +%s) - boot_start ))"
   test_start=$(date +%s)
   set +e
   xcodebuild "${common[@]}" test-without-building -resultBundlePath "$results/unit.xcresult" "${only[@]}" "${signing[@]}" "${cache_args[@]}"
   test_status=$?
   set -e
   test_s=$(( $(date +%s) - test_start ))
+fi
+
+# Every test Xcode knows at this commit, with nothing left out. The caller compares it with the tests that passed.
+if [[ "$build_status" -eq 0 ]]; then
+  list_start=$(date +%s)
+  xcodebuild "${common[@]}" test-without-building -enumerate-tests -test-enumeration-style flat \
+    -test-enumeration-format json -test-enumeration-output-path "$results/known-tests.json" "${signing[@]}" ||
+    rm -f "$results/known-tests.json"
+  echo "KNOWN_TESTS_LIST_S $(( $(date +%s) - list_start ))"
 fi
 
 # The caller reads test names and counts from this file, as the Mini does. No file means no result.

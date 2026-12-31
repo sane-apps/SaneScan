@@ -55,13 +55,32 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Build and test
-        run: bash .github/workflows/hosted-mac-test.sh
+        # Shorter than the job limit, so the uploads below still have time after a stop.
+        timeout-minutes: 35
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/run.log"
+          # One line a minute shows how busy the Mac is, also while Xcode prints nothing.
+          ( while sleep 60; do echo "LOAD $(uptime) $(sysctl -n vm.swapusage)"; done ) >> "$log" 2>&1 < /dev/null &
+          bash .github/workflows/hosted-mac-test.sh 2>&1 | tee -a "$log"
+
+      - name: Save the log
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: run-log
+          path: ${{ runner.temp }}/run.log
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Save test results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: test-results
-          path: ${{ runner.temp }}/test-results/*.tests.json
+          path: |
+            ${{ runner.temp }}/test-results/*.tests.json
+            ${{ runner.temp }}/test-results/known-tests.json
           retention-days: 7
           if-no-files-found: error
