@@ -82,10 +82,10 @@ fi
 # Without it the tests run on the Mac itself.
 targets=(-destination "platform=macOS,arch=arm64")
 if [[ -n "${SIMULATORS:-}" ]]; then
-  # Just after the Mac starts, the list can miss the newest iOS. Wait for one that matches this Xcode.
+  # Newest iOS that matches this Xcode. The image also lists systems made for one device, like iOS-27-2-iPhone19-4.
   major="$(xcrun --sdk iphonesimulator --show-sdk-version | cut -d. -f1)"
   for _ in $(seq 24); do
-    runtime="$(xcrun simctl list runtimes available | awk '/^iOS/ {print $NF}' | grep "iOS-$major-" | sort -t- -k3,3n -k4,4n | tail -1 || true)"
+    runtime="$(xcrun simctl list runtimes available | awk '/^iOS/ {print $NF}' | grep -E "iOS-$major(-[0-9]+)+\$" | sort -t- -k3,3n -k4,4n | tail -1 || true)"
     [[ -n "$runtime" ]] && break
     sleep 5
   done
