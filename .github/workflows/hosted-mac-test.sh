@@ -143,9 +143,12 @@ if [[ "$build_status" -eq 0 ]]; then
 fi
 
 # Every test Xcode knows at this commit, with nothing left out. The caller compares it with the tests that passed.
+# One destination is enough: both run the same test bundle. With two, Xcode 27 waits forever and the step times out.
 if [[ "$build_status" -eq 0 ]]; then
   list_start=$(date +%s)
-  xcodebuild "${common[@]}" test-without-building -enumerate-tests -test-enumeration-style flat \
+  list_targets=("${targets[@]:0:2}")
+  list_common=(-project "$PROJECT" -scheme "$SCHEME" -configuration Debug "${list_targets[@]}" -derivedDataPath "$derived")
+  xcodebuild "${list_common[@]}" test-without-building -enumerate-tests -test-enumeration-style flat \
     -test-enumeration-format json -test-enumeration-output-path "$results/known-tests.json" "${signing[@]}" ||
     rm -f "$results/known-tests.json"
   echo "KNOWN_TESTS_LIST_S $(( $(date +%s) - list_start ))"
