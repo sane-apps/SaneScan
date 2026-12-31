@@ -8,6 +8,8 @@
 
 ## Commands
 
+Mini-only fallback and diagnostics, after the GitHub route exits 75:
+
 ```bash
 xcodegen generate
 xcodebuild -project SaneScan.xcodeproj -scheme SaneScan -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
@@ -22,7 +24,13 @@ Builds and simulator tests follow SaneProcess `docs/AI_RESOURCES.md`. From this 
 ./scripts/SaneMaster.rb github_mac --app SaneScan --commit SHA
 ```
 
-Do not prefix ruby. Exit 75 means the Mini job may start. If the simulator name changes on that path, run:
+Do not prefix ruby. Exit 75 means GitHub could not take the job. After exit 75, use the Mini fallback:
+
+```bash
+./scripts/SaneMaster.rb verify
+```
+
+If the simulator name changes on that Mini fallback, run:
 
 ```bash
 ssh mini 'xcrun simctl list devices available'
