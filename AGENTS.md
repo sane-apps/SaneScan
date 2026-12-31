@@ -15,8 +15,8 @@ Use plain English. Keep it short and direct.
 - Keep customer scan data local by default.
 - Do not add analytics, tracking, cloud sync, or account requirements without an explicit product decision.
 - Camera and Photos permissions are feature-scoped: request them only when the user starts scanning or importing.
-- Use `./scripts/SaneMaster.rb verify` for project verification when the wrapper supports the app.
-- Build and runtime verification should happen on the Mac Mini unless the user explicitly approves local fallback.
+- After the GitHub route exits 75, use `./scripts/SaneMaster.rb verify` as the Mini fallback when the wrapper supports the app.
+- Builds and tests follow SaneProcess `docs/AI_RESOURCES.md`. From this checkout run `./scripts/SaneMaster.rb github_mac --app SaneScan --commit SHA` before a Mini build. Do not prefix ruby. Do not build on the Air.
 
 ## Product Direction
 
